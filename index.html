@@ -45,7 +45,47 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-red-600 selection:text-white overflow-x-hidden">
+<body class="bg-black text-slate-100 font-sans antialiased selection:bg-red-600 selection:text-white overflow-x-hidden relative">
+
+    <!-- Orqa fon: Siz yuborgan rasmdagi qora 3D katta gulbarg/mato shaklidagi fon (Windows 11 Dark Bloom uslubida) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-black">
+        <svg class="w-full h-full object-cover opacity-95" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="bloomBg" cx="50%" cy="50%" r="65%">
+                    <stop offset="0%" stop-color="#17171A"/>
+                    <stop offset="55%" stop-color="#09090B"/>
+                    <stop offset="100%" stop-color="#000000"/>
+                </radialGradient>
+                <linearGradient id="ribbon1" x1="25%" y1="15%" x2="75%" y2="85%">
+                    <stop offset="0%" stop-color="#3F3F46"/>
+                    <stop offset="35%" stop-color="#18181B"/>
+                    <stop offset="75%" stop-color="#09090B"/>
+                    <stop offset="100%" stop-color="#000000"/>
+                </linearGradient>
+                <linearGradient id="ribbon2" x1="70%" y1="10%" x2="30%" y2="90%">
+                    <stop offset="0%" stop-color="#52525B"/>
+                    <stop offset="30%" stop-color="#27272A"/>
+                    <stop offset="70%" stop-color="#09090B"/>
+                    <stop offset="100%" stop-color="#000000"/>
+                </linearGradient>
+                <linearGradient id="ribbonEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#A1A1AA" stop-opacity="0.55"/>
+                    <stop offset="50%" stop-color="#52525B" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <rect width="1440" height="900" fill="url(#bloomBg)"/>
+            <g transform="translate(720, 460)">
+                <path d="M-120 -340 C 60 -420, 260 -320, 290 -140 C 310 20, 140 160, -40 240 C -220 310, -340 160, -260 -40 C -200 -180, -240 -290, -120 -340 Z" fill="url(#ribbon1)" stroke="url(#ribbonEdge)" stroke-width="2"/>
+                <path d="M-60 -290 C 120 -360, 310 -240, 330 -60 C 340 100, 190 230, 10 300 C -170 360, -310 230, -220 30 C -150 -120, -190 -240, -60 -290 Z" fill="url(#ribbon2)" stroke="url(#ribbonEdge)" stroke-width="2"/>
+                <path d="M10 -230 C 180 -290, 360 -150, 350 30 C 340 190, 180 310, -10 360 C -190 400, -330 270, -210 90 C -120 -40, -130 -180, 10 -230 Z" fill="url(#ribbon1)" stroke="url(#ribbonEdge)" stroke-width="2.2"/>
+                <path d="M-210 -150 C -340 -60, -390 120, -270 250 C -150 370, 50 390, 190 310 C 310 240, 260 110, 110 80 C -40 50, -90 -230, -210 -150 Z" fill="url(#ribbon2)" stroke="url(#ribbonEdge)" stroke-width="2"/>
+                <path d="M-260 -40 C -410 40, -450 220, -310 340 C -170 450, 40 440, 180 350 C 290 280, 220 160, 70 140 C -80 120, -140 -110, -260 -40 Z" fill="url(#ribbon1)" stroke="url(#ribbonEdge)" stroke-width="2.2"/>
+                <path d="M-310 80 C -460 160, -480 330, -330 430 C -180 520, 30 490, 160 400 C 260 330, 180 220, 30 210 C -120 200, -180 10, -310 80 Z" fill="url(#ribbon2)" stroke="url(#ribbonEdge)" stroke-width="2"/>
+                <path d="M-90 -180 C 40 -230, 180 -140, 190 -10 C 200 110, 80 200, -50 230 C -180 260, -260 150, -190 20 C -140 -80, -190 -140, -90 -180 Z" fill="url(#ribbon1)" stroke="url(#ribbonEdge)" stroke-width="1.8"/>
+            </g>
+        </svg>
+    </div>
 
     <!-- Animatsiyali qor yog'ish Canvas (Tugmalarga xalaqit bermaydi) -->
     <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
@@ -54,7 +94,7 @@
     <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col items-end gap-2 pointer-events-none"></div>
 
     <!-- Navigatsiya paneli (Header) -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <header class="sticky top-0 z-40 bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-800/80 shadow-lg shadow-black/40">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-14 sm:h-18 gap-2 sm:gap-4">
                 
@@ -68,8 +108,8 @@
                             </svg>
                         </div>
                         <div class="flex items-center">
-                            <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">ADMIN</span>
-                            <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 ml-1">PC</span>
+                            <span class="text-base sm:text-xl font-extrabold tracking-tight text-white">ADMIN</span>
+                            <span class="text-base sm:text-xl font-extrabold tracking-tight text-red-500 ml-1">PC</span>
                         </div>
                     </a>
 
@@ -83,9 +123,9 @@
                         </button>
 
                         <!-- Ochiladigan Katalog Menyusi (Mobil ekrandan chiqib ketmaydi) -->
-                        <div id="catalog-dropdown" class="hidden fixed sm:absolute left-3 sm:left-0 right-3 sm:right-auto mt-2 sm:w-64 max-w-[calc(100vw-1.5rem)] bg-white border border-slate-200 rounded-2xl shadow-2xl shadow-slate-900/20 py-2 z-50 overflow-hidden">
-                            <div class="px-4 py-2 border-b border-slate-100 flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Bo'limni tanlang</span>
+                        <div id="catalog-dropdown" class="hidden fixed sm:absolute left-3 sm:left-0 right-3 sm:right-auto mt-2 sm:w-64 max-w-[calc(100vw-1.5rem)] bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 rounded-2xl shadow-2xl shadow-black/70 py-2 z-50 overflow-hidden">
+                            <div class="px-4 py-2 border-b border-zinc-800 flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Bo'limni tanlang</span>
                                 <span class="w-2 h-2 rounded-full bg-red-600"></span>
                             </div>
                             <div id="category-tabs" class="flex flex-col py-1 max-h-[60vh] overflow-y-auto">
@@ -99,21 +139,21 @@
                 <div class="hidden md:flex flex-1 max-w-md mx-2">
                     <div class="relative w-full">
                         <input type="text" id="search-input" placeholder="Mahsulot qidirish (RTX 4080, Ryzen, Monitor)..." 
-                            class="w-full bg-slate-100 border border-slate-200 text-sm rounded-xl pl-9 pr-4 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-red-600 transition-all">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                            class="w-full bg-zinc-900/90 border border-zinc-800 text-sm rounded-xl pl-9 pr-4 py-2 text-white placeholder-zinc-400 focus:outline-none focus:bg-zinc-900 focus:border-red-600 transition-all">
+                        <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3 top-2.5"></i>
                     </div>
                 </div>
 
                 <!-- O'ng tugmalar: Mahsulot qo'shish & Savatcha -->
                 <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                     <button onclick="openAddProductModal()" title="Yangi mahsulot qo'shish"
-                        class="flex items-center justify-center gap-1.5 p-2 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-xs sm:text-sm font-semibold text-red-600 transition-all active:scale-95">
+                        class="flex items-center justify-center gap-1.5 p-2 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs sm:text-sm font-semibold text-red-400 transition-all active:scale-95">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Qo'shish</span>
                     </button>
 
                     <button onclick="toggleCart()" 
-                        class="relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-900 hover:bg-red-600 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all active:scale-95">
+                        class="relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-zinc-800 hover:bg-red-600 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all active:scale-95">
                         <i data-lucide="shopping-cart" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Savatcha</span>
                         <span id="cart-badge" class="bg-red-600 text-white text-[11px] font-extrabold px-1.5 py-0.2 rounded-full min-w-[18px] text-center">0</span>
@@ -125,9 +165,9 @@
             <div class="pb-2.5 md:hidden">
                 <div class="relative w-full">
                     <input type="text" id="mobile-search-input" placeholder="Mahsulot qidirish..." 
-                        class="w-full bg-slate-100 border border-slate-200 text-xs sm:text-sm rounded-xl pl-9 pr-8 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-red-600">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 p-0.5">
+                        class="w-full bg-zinc-900/90 border border-zinc-800 text-xs sm:text-sm rounded-xl pl-9 pr-8 py-2 text-white placeholder-zinc-400 focus:outline-none focus:bg-zinc-900 focus:border-red-600">
+                    <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3 top-2.5"></i>
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-2 text-zinc-400 hover:text-white p-0.5">
                         <i data-lucide="x" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
@@ -136,57 +176,7 @@
     </header>
 
     <!-- Asosiy Kontent -->
-    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8">
-
-        <!-- Ixcham Hero Banner (Telefonda ekranning hammasini egallab olmaydi) -->
-        <section id="hero-section" class="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-slate-200 p-4 sm:p-8 lg:p-10 shadow-sm">
-            <div class="absolute -top-20 -right-20 w-64 h-64 bg-red-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
-                <div class="lg:col-span-7 space-y-3 sm:space-y-4">
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-red-600 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
-                        <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></span>
-                        ADMIN PC — Rasmiy Do'kon
-                    </div>
-                    <h1 class="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                        Orzuingizdagi <span class="text-red-600">Gaming PC</span> ni bugun yig'ing!
-                    </h1>
-                    <p class="text-slate-600 text-xs sm:text-sm max-w-xl leading-relaxed">
-                        Eng so'nggi NVIDIA RTX videokartalar, Intel Core va AMD Ryzen protsessorlari hamda professional aksessuarlar. Toshkent bo'ylab 2 soatda yetkazib berish!
-                    </p>
-                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                        <a href="#catalog-section" class="inline-flex items-center gap-1.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-red-600/20 transition-all">
-                            <i data-lucide="zap" class="w-4 h-4"></i>
-                            Xarid qilish
-                        </a>
-                        <button onclick="filterByCategory('Videokartalar')" class="inline-flex items-center gap-1.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition-all">
-                            Videokartalar
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Hero Featured Card -->
-                <div class="lg:col-span-5">
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-lg relative group">
-                        <div class="aspect-video rounded-xl overflow-hidden bg-white border border-slate-200 mb-4 flex items-center justify-center">
-                            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" 
-                                 onerror="this.src='https://placehold.co/600x400/f8fafc/dc2626?text=ADMIN+PC+RTX+4080'"
-                                 alt="Gaming PC" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <div>
-                                <p class="text-xs text-red-600 font-semibold">ADMIN PC Maxsus To'plam</p>
-                                <h3 class="text-lg font-bold text-slate-900">AdminBeast RTX 4080 Edition</h3>
-                                <p class="text-base font-extrabold text-red-600 mt-1">28 500 000 so'm</p>
-                            </div>
-                            <button onclick="addFeaturedToCart()" class="p-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold transition-all shadow-lg shadow-red-600/25" title="Savatga qo'shish">
-                                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <main class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8">
 
         <!-- Yangiliklar bo'limi (Siz yuborgan rasmdagi kabi animatsiyali 5 ta banner-karusel) -->
         <section id="new-arrivals-section" class="space-y-4">
@@ -197,12 +187,12 @@
                         Yangi
                     </span>
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Yangiliklar</h2>
-                        <p class="text-xs sm:text-sm text-slate-500">ADMIN PC do'konidagi eng so'nggi 5 ta maxsus taklif</p>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Yangiliklar</h2>
+                        <p class="text-xs sm:text-sm text-zinc-400">ADMIN PC do'konidagi eng so'nggi 5 ta maxsus taklif</p>
                     </div>
                 </div>
                 <button onclick="document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' })"
-                    class="text-xs sm:text-sm font-bold text-red-600 hover:text-red-700 shrink-0">
+                    class="text-xs sm:text-sm font-bold text-red-500 hover:text-red-400 shrink-0">
                     Barchasi →
                 </button>
             </div>
@@ -215,87 +205,164 @@
             </div>
         </section>
 
-        <!-- Afzalliklar (Badges) -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-            <div class="bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3">
-                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
-                    <i data-lucide="truck" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                </div>
-                <div class="min-w-0">
-                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Tez yetkazish</h4>
-                    <p class="text-[11px] text-slate-500 truncate">Toshkent 2 soatda</p>
-                </div>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3">
-                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
-                    <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                </div>
-                <div class="min-w-0">
-                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Rasmiy kafolat</h4>
-                    <p class="text-[11px] text-slate-500 truncate">1 — 3 yilgacha</p>
-                </div>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3">
-                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
-                    <i data-lucide="wrench" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                </div>
-                <div class="min-w-0">
-                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Bepul yig'ish</h4>
-                    <p class="text-[11px] text-slate-500 truncate">Komplekt olinsa</p>
-                </div>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3">
-                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
-                    <i data-lucide="credit-card" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                </div>
-                <div class="min-w-0">
-                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Qulay to'lov</h4>
-                    <p class="text-[11px] text-slate-500 truncate">Naqd, Click, Payme</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Mahsulotlar Katalogi -->
+        <!-- Katalog Bo'limi -->
         <section id="catalog-section" class="space-y-4">
-            <!-- Sarlavha va Saralash -->
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-3 sm:p-4">
-                <div class="flex items-center gap-2 min-w-0">
-                    <h2 id="catalog-title" class="text-base sm:text-xl font-extrabold text-slate-900 truncate">Barcha mahsulotlar</h2>
-                    <span id="product-count-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200 shrink-0">8 ta</span>
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-900/75 backdrop-blur-md border border-zinc-800/90 rounded-2xl p-3.5 sm:p-4">
+                <div class="flex items-center gap-2.5">
+                    <h2 id="catalog-title" class="text-lg sm:text-xl font-extrabold text-white">Barcha mahsulotlar</h2>
+                    <span id="product-count-badge" class="px-2.5 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-extrabold">8 ta</span>
                 </div>
 
-                <!-- Saralash (Sort) -->
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <select id="sort-select" onchange="renderProducts()" class="bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-lg sm:rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 text-slate-800 font-medium focus:outline-none focus:border-red-600">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-zinc-400 hidden sm:inline">Saralash:</span>
+                    <select id="sort-select" onchange="renderProducts()" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 text-xs sm:text-sm text-zinc-200 font-semibold focus:outline-none focus:border-red-600">
                         <option value="default">Ommabop</option>
-                        <option value="price-asc">Arzonroqdan</option>
-                        <option value="price-desc">Qimmatroqdan</option>
+                        <option value="price-asc">Arzonroq</option>
+                        <option value="price-desc">Qimmatroq</option>
                     </select>
                 </div>
             </div>
 
-            <!-- Ixcham Mahsulotlar Grid (Telefonda 2 ta yonma-yon, Desktopda 4-5 ta) -->
-            <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4">
-                <!-- JS orqali ixcham mahsulot kartochkalari yaratiladi -->
+            <!-- Mahsulotlar Grid -->
+            <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                <!-- JS orqali mahsulotlar chiziladi -->
             </div>
 
-            <!-- Bo'sh natija xabari -->
-            <div id="empty-state" class="hidden text-center py-12 px-4 bg-white rounded-2xl border border-slate-200">
-                <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
+            <!-- Bo'sh qidiruv holati -->
+            <div id="empty-state" class="hidden bg-zinc-900/80 backdrop-blur-md border border-zinc-800 rounded-2xl p-8 text-center space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-zinc-800 text-zinc-400 flex items-center justify-center mx-auto">
                     <i data-lucide="search-x" class="w-6 h-6"></i>
                 </div>
-                <h3 class="text-base font-bold text-slate-900">Mahsulot topilmadi</h3>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">Qidiruv so'zini o'zgartirib ko'ring yoki barcha toifalarni tanlang.</p>
-                <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-red-600 text-white font-semibold text-xs sm:text-sm hover:bg-red-700 transition-all">
-                    Filtrlarni tozalash
+                <h3 class="text-base font-bold text-white">Mahsulot topilmadi</h3>
+                <p class="text-xs text-zinc-400">Boshqa kalit so'z bilan qidirib ko'ring yoki filtrlarni tozalang.</p>
+                <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">
+                    Barchasini ko'rsatish
                 </button>
+            </div>
+        </section>
+
+        <!-- Afzalliklar (Badges) -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            <div class="bg-zinc-900/80 backdrop-blur-md border border-zinc-800/90 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-500/15 text-red-500 flex items-center justify-center shrink-0">
+                    <i data-lucide="award" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <h4 class="text-xs sm:text-sm font-bold text-white truncate">15+ yillik tajriba</h4>
+                    <p class="text-[11px] text-zinc-400 truncate">Ishonchli mutaxassislar</p>
+                </div>
+            </div>
+            <div class="bg-zinc-900/80 backdrop-blur-md border border-zinc-800/90 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-500/15 text-red-500 flex items-center justify-center shrink-0">
+                    <i data-lucide="truck" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <h4 class="text-xs sm:text-sm font-bold text-white truncate">Yetkazib berish bor</h4>
+                    <p class="text-[11px] text-zinc-400 truncate">Toshkent va viloyatlar</p>
+                </div>
+            </div>
+            <div class="bg-zinc-900/80 backdrop-blur-md border border-zinc-800/90 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-500/15 text-red-500 flex items-center justify-center shrink-0">
+                    <i data-lucide="map-pin" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <h4 class="text-xs sm:text-sm font-bold text-white truncate">Abu Sahiy R-blok</h4>
+                    <p class="text-[11px] text-zinc-400 truncate">21-do'kon, ADMIN PC</p>
+                </div>
+            </div>
+            <div class="bg-zinc-900/80 backdrop-blur-md border border-zinc-800/90 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-500/15 text-red-500 flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <h4 class="text-xs sm:text-sm font-bold text-white truncate">Rasmiy kafolat</h4>
+                    <p class="text-[11px] text-zinc-400 truncate">1 — 3 yilgacha</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MIJOZLAR IZOHI Bo'limi -->
+        <section id="reviews-section" class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-900/80 backdrop-blur-md border border-zinc-800/90 rounded-2xl p-4 sm:p-6">
+                <div class="space-y-1">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-[11px] font-extrabold uppercase tracking-wider">
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-red-500 text-red-500"></i>
+                        Mijozlar fikri
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">MIJOZLAR IZOHI</h2>
+                    <p class="text-xs sm:text-sm text-zinc-400">ADMIN PC do'konidan xarid qilgan mijozlarimizning haqiqiy fikrlari</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-extrabold">
+                        <span>★ 4.9 / 5.0</span>
+                        <span class="text-amber-300/70 font-medium">(120+ baho)</span>
+                    </div>
+                    <button onclick="toggleReviewForm()"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-red-600/20 transition-all active:scale-95">
+                        <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                        Izoh qoldirish
+                    </button>
+                </div>
+            </div>
+
+            <!-- Yangi izoh qoldirish formasi (ochiladigan) -->
+            <form id="review-form" onsubmit="handleAddReview(event)" class="hidden bg-zinc-900/95 backdrop-blur-md border border-red-500/40 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                    <h3 class="text-sm sm:text-base font-extrabold text-white">Yangi izoh yozish</h3>
+                    <button type="button" onclick="toggleReviewForm()" class="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1">Ismingiz *</label>
+                        <input type="text" id="review-author" required placeholder="Masalan: Jasurbek"
+                            class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-red-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 mb-1">Baholash *</label>
+                        <select id="review-rating" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold focus:outline-none focus:border-red-600">
+                            <option value="5">★★★★★ (5 — A'lo)</option>
+                            <option value="4">★★★★☆ (4 — Yaxshi)</option>
+                            <option value="3">★★★☆☆ (3 — O'rtacha)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1">Xarid qilgan mahsulotingiz (ixtiyoriy)</label>
+                    <input type="text" id="review-product" placeholder="Masalan: RTX 4080 Super yoki Gaming PC"
+                        class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-red-600">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1">Izoh matni *</label>
+                    <textarea id="review-text" rows="3" required placeholder="Do'kon xizmati va mahsulot sifati haqida fikringizni yozing..."
+                        class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-red-600"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="toggleReviewForm()" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs sm:text-sm font-semibold">
+                        Bekor qilish
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-red-600/20">
+                        Izohni joylash
+                    </button>
+                </div>
+            </form>
+
+            <!-- Mijozlar izohlari kartochkalari -->
+            <div id="reviews-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                <!-- JS orqali chiziladi -->
             </div>
         </section>
 
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-12">
+    <footer class="relative z-10 bg-zinc-950/90 backdrop-blur-xl border-t border-zinc-800/90 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
                 <div class="space-y-3">
@@ -305,54 +372,54 @@
                                 <path d="M50 14L81 32V42L50 60L35 51.3V61.7L50 70.4L81 52.5V68L50 86L19 68V32L50 14ZM50 31.3L35 40L50 48.7L65 40L50 31.3Z" fill="white"/>
                             </svg>
                         </div>
-                        <span class="text-base font-extrabold text-slate-900">ADMIN PC</span>
+                        <span class="text-base font-extrabold text-white">ADMIN PC</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-                        O'zbekistondagi ishonchli kompyuter texnikasi, gaming aksessuarlar va professional ish stansiyalari do'koni.
+                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        15 yildan ortiq tajriba! O'zbekistondagi ishonchli kompyuter texnikasi, gaming aksessuarlar va professional ish stansiyalari do'koni.
                     </p>
                 </div>
 
                 <div>
-                    <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Bo'limlar</h4>
-                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
-                        <li><button onclick="filterByCategory('Protsessorlar')" class="hover:text-red-600 transition-colors">Protsessorlar (CPU)</button></li>
-                        <li><button onclick="filterByCategory('Videokartalar')" class="hover:text-red-600 transition-colors">Videokartalar (GPU)</button></li>
-                        <li><button onclick="filterByCategory('Operativ xotira')" class="hover:text-red-600 transition-colors">Operativ xotira (RAM)</button></li>
-                        <li><button onclick="filterByCategory('Noutbuklar')" class="hover:text-red-600 transition-colors">Gaming Noutbuklar</button></li>
-                        <li><button onclick="filterByCategory('Monitorlar')" class="hover:text-red-600 transition-colors">Monitorlar</button></li>
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Bo'limlar</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
+                        <li><button onclick="filterByCategory('Protsessorlar')" class="hover:text-red-500 transition-colors">Protsessorlar (CPU)</button></li>
+                        <li><button onclick="filterByCategory('Videokartalar')" class="hover:text-red-500 transition-colors">Videokartalar (GPU)</button></li>
+                        <li><button onclick="filterByCategory('Operativ xotira')" class="hover:text-red-500 transition-colors">Operativ xotira (RAM)</button></li>
+                        <li><button onclick="filterByCategory('Noutbuklar')" class="hover:text-red-500 transition-colors">Gaming Noutbuklar</button></li>
+                        <li><button onclick="filterByCategory('Monitorlar')" class="hover:text-red-500 transition-colors">Monitorlar</button></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Aloqa va Manzil</h4>
-                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Aloqa va Manzil</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-400">
                         <li class="flex items-start gap-2">
-                            <i data-lucide="map-pin" class="w-4 h-4 text-red-600 shrink-0 mt-0.5"></i>
-                            <span>Toshkent sh., Malika savdo majmuasi, B-blok 24-do'kon</span>
+                            <i data-lucide="map-pin" class="w-4 h-4 text-red-500 shrink-0 mt-0.5"></i>
+                            <span>Abu Sahiy R blok, 21-do'kon</span>
                         </li>
                         <li class="flex items-center gap-2">
-                            <i data-lucide="phone" class="w-4 h-4 text-red-600 shrink-0"></i>
-                            <span>+998 (90) 123-45-67</span>
+                            <i data-lucide="phone" class="w-4 h-4 text-red-500 shrink-0"></i>
+                            <a href="tel:+998946810750" class="hover:text-red-500 font-semibold text-zinc-200">+998 (94) 681-07-50</a>
                         </li>
                         <li class="flex items-center gap-2">
-                            <i data-lucide="clock" class="w-4 h-4 text-red-600 shrink-0"></i>
-                            <span>Har kuni: 09:00 — 21:00</span>
+                            <i data-lucide="award" class="w-4 h-4 text-red-500 shrink-0"></i>
+                            <span>15 yildan ortiq tajriba</span>
                         </li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Yetkazib berish</h4>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Toshkent shahri ichida 500 000 so'mdan yuqori xaridlar uchun yetkazib berish bepul. Viloyatlarga 1-2 kun ichida yetkaziladi.
+                    <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Yetkazib berish bor</h4>
+                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        Toshkent shahri va barcha viloyatlarga tez va ishonchli yetkazib berish xizmati mavjud.
                     </p>
                 </div>
             </div>
 
             <!-- To'lov tizimlari logotiplari (UZCARD, VISA, Mastercard, HUMO) -->
-            <div class="border-t border-slate-100 mt-8 pt-6 flex flex-wrap items-center justify-center sm:justify-between gap-4">
-                <span class="text-xs font-semibold text-slate-400">Qabul qilinadigan to'lov tizimlari:</span>
-                <div class="flex flex-wrap items-center gap-4 sm:gap-7">
+            <div class="border-t border-zinc-800/80 mt-8 pt-6 flex flex-wrap items-center justify-center sm:justify-between gap-4">
+                <span class="text-xs font-semibold text-zinc-500">Qabul qilinadigan to'lov tizimlari:</span>
+                <div class="flex flex-wrap items-center gap-4 sm:gap-7 bg-white/95 px-4 py-2 rounded-xl">
                     <!-- UZCARD -->
                     <span class="text-sm sm:text-base font-black tracking-wider text-[#002D72] select-none">UZCARD</span>
                     <!-- VISA -->
@@ -367,9 +434,9 @@
                 </div>
             </div>
 
-            <div class="border-t border-slate-100 mt-6 pt-5 pb-24 sm:pb-24 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div class="border-t border-zinc-800/80 mt-6 pt-5 pb-24 sm:pb-24 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
                 <p>&copy; 2025 ADMIN PC. Barcha huquqlar himoyalangan.</p>
-                <button onclick="resetDemoData()" class="text-slate-400 hover:text-red-600 underline text-[11px]">Boshlang'ich katalogga qaytarish</button>
+                <button onclick="resetDemoData()" class="text-zinc-500 hover:text-red-500 underline text-[11px]">Boshlang'ich katalogga qaytarish</button>
             </div>
         </div>
     </footer>
@@ -377,28 +444,28 @@
     <!-- ========================================== -->
     <!-- SUZUVCHI PASTKI NAVIGATSIYA PANELI (Bottom Dock) -->
     <!-- ========================================== -->
-    <nav aria-label="Pastki navigatsiya" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-full shadow-2xl shadow-slate-900/15 px-2 py-1.5">
+    <nav aria-label="Pastki navigatsiya" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md bg-zinc-900/95 backdrop-blur-xl border border-zinc-800 rounded-full shadow-2xl shadow-black/80 px-2 py-1.5">
         <div class="grid grid-cols-5 items-center gap-1">
             <button id="dock-home" onclick="setActiveDock('home'); window.scrollTo({ top: 0, behavior: 'smooth' });"
-                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full bg-red-50 text-red-600 transition-all">
+                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full bg-red-600/20 text-red-500 transition-all">
                 <i data-lucide="home" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 <span class="text-[10px] sm:text-[11px] font-bold mt-0.5 truncate">Bosh sahifa</span>
             </button>
 
             <button id="dock-catalog" onclick="setActiveDock('catalog'); document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });"
-                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-slate-600 hover:text-red-600 hover:bg-slate-50 transition-all">
+                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-zinc-400 hover:text-red-500 hover:bg-zinc-800/70 transition-all">
                 <i data-lucide="layout-grid" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 <span class="text-[10px] sm:text-[11px] font-semibold mt-0.5 truncate">Katalog</span>
             </button>
 
             <button id="dock-search" onclick="setActiveDock('search'); focusSearchInput();"
-                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-slate-600 hover:text-red-600 hover:bg-slate-50 transition-all">
+                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-zinc-400 hover:text-red-500 hover:bg-zinc-800/70 transition-all">
                 <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 <span class="text-[10px] sm:text-[11px] font-semibold mt-0.5 truncate">Qidirish</span>
             </button>
 
             <button id="dock-cart" onclick="setActiveDock('cart'); toggleCart();"
-                class="dock-btn relative flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-slate-600 hover:text-red-600 hover:bg-slate-50 transition-all">
+                class="dock-btn relative flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-zinc-400 hover:text-red-500 hover:bg-zinc-800/70 transition-all">
                 <div class="relative">
                     <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                     <span id="dock-cart-badge" class="hidden absolute -top-1.5 -right-2 bg-red-600 text-white text-[9px] font-extrabold px-1 rounded-full min-w-[14px] text-center">0</span>
@@ -407,7 +474,7 @@
             </button>
 
             <button id="dock-profile" onclick="setActiveDock('profile'); openProfileModal();"
-                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-slate-600 hover:text-red-600 hover:bg-slate-50 transition-all">
+                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-zinc-400 hover:text-red-500 hover:bg-zinc-800/70 transition-all">
                 <i data-lucide="user" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 <span class="text-[10px] sm:text-[11px] font-semibold mt-0.5 truncate">Profil</span>
             </button>
@@ -437,10 +504,10 @@
                     <i data-lucide="send" class="w-4 h-4"></i>
                     Telegramda yozish
                 </a>
-                <a href="tel:+998901234567"
+                <a href="tel:+998946810750"
                     class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
                     <i data-lucide="phone" class="w-4 h-4 text-red-600"></i>
-                    Qo'ng'iroq qilish
+                    +998 (94) 681-07-50
                 </a>
                 <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
                     class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
@@ -950,14 +1017,14 @@
                     <button onclick="filterByCategory('${cat}')" 
                         class="w-full px-4 py-2.5 text-left text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors ${
                             isActive 
-                            ? 'bg-red-50 text-red-600' 
-                            : 'text-slate-700 hover:bg-slate-50 hover:text-red-600'
+                            ? 'bg-red-500/15 text-red-400' 
+                            : 'text-zinc-300 hover:bg-zinc-800 hover:text-red-400'
                         }">
                         <span class="flex items-center gap-2.5">
-                            <i data-lucide="${iconName}" class="w-4 h-4 ${isActive ? 'text-red-600' : 'text-slate-400'}"></i>
+                            <i data-lucide="${iconName}" class="w-4 h-4 ${isActive ? 'text-red-500' : 'text-zinc-500'}"></i>
                             <span>${cat}</span>
                         </span>
-                        ${isActive ? '<i data-lucide="check" class="w-4 h-4 text-red-600"></i>' : ''}
+                        ${isActive ? '<i data-lucide="check" class="w-4 h-4 text-red-500"></i>' : ''}
                     </button>
                 `;
             }).join('');
@@ -1450,9 +1517,9 @@
                 const qty = cartItem ? cartItem.quantity : 0;
 
                 return `
-                    <div onclick="openProductModal(${product.id})" class="group bg-white border border-slate-200 hover:border-red-500 rounded-xl sm:rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer">
+                    <div onclick="openProductModal(${product.id})" class="group bg-zinc-900/80 backdrop-blur-md border border-zinc-800/90 hover:border-red-500 rounded-xl sm:rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-lg shadow-black/40 cursor-pointer">
                         <div>
-                            <div class="relative h-28 sm:h-36 bg-slate-50 border-b border-slate-100 overflow-hidden flex items-center justify-center p-2.5">
+                            <div class="relative h-28 sm:h-36 bg-zinc-950/90 border-b border-zinc-800/80 overflow-hidden flex items-center justify-center p-2.5">
                                 <div class="w-full h-full flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
                                     ${renderProductVisual(product, false)}
                                 </div>
@@ -1463,21 +1530,21 @@
                                 ` : ''}
                             </div>
                             <div class="p-2.5 sm:p-3.5 space-y-1">
-                                <p class="text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate">${product.category}</p>
-                                <h3 class="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-red-600 transition-colors line-clamp-2 min-h-[2rem]">
+                                <p class="text-[10px] sm:text-[11px] font-semibold text-zinc-400 truncate">${product.category}</p>
+                                <h3 class="font-bold text-xs sm:text-sm text-white group-hover:text-red-400 transition-colors line-clamp-2 min-h-[2rem]">
                                     ${product.name}
                                 </h3>
                             </div>
                         </div>
-                        <div class="px-2.5 pb-2.5 sm:px-3.5 sm:pb-3.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
+                        <div class="px-2.5 pb-2.5 sm:px-3.5 sm:pb-3.5 pt-2 border-t border-zinc-800/80 flex items-center justify-between gap-1.5">
                             <div class="min-w-0">
-                                ${product.oldPrice ? `<p class="text-[10px] text-slate-400 line-through truncate">${formatPrice(product.oldPrice)}</p>` : ''}
-                                <p class="text-xs sm:text-sm font-extrabold text-red-600 truncate">${formatPrice(product.price)}</p>
+                                ${product.oldPrice ? `<p class="text-[10px] text-zinc-500 line-through truncate">${formatPrice(product.oldPrice)}</p>` : ''}
+                                <p class="text-xs sm:text-sm font-extrabold text-red-500 truncate">${formatPrice(product.price)}</p>
                             </div>
                             ${qty > 0 ? `
-                                <div onclick="event.stopPropagation()" class="flex items-center gap-1 bg-red-50 border border-red-200 rounded-lg p-0.5 shrink-0">
-                                    <button onclick="changeQuantity(${product.id}, -1)" class="w-5 h-5 sm:w-6 sm:h-6 rounded bg-white text-red-600 hover:bg-red-600 hover:text-white font-bold text-xs flex items-center justify-center transition-colors">-</button>
-                                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-900 px-1">${qty}</span>
+                                <div onclick="event.stopPropagation()" class="flex items-center gap-1 bg-red-500/15 border border-red-500/30 rounded-lg p-0.5 shrink-0">
+                                    <button onclick="changeQuantity(${product.id}, -1)" class="w-5 h-5 sm:w-6 sm:h-6 rounded bg-zinc-900 text-red-400 hover:bg-red-600 hover:text-white font-bold text-xs flex items-center justify-center transition-colors">-</button>
+                                    <span class="text-[11px] sm:text-xs font-extrabold text-white px-1">${qty}</span>
                                     <button onclick="changeQuantity(${product.id}, 1)" class="w-5 h-5 sm:w-6 sm:h-6 rounded bg-red-600 text-white hover:bg-red-700 font-bold text-xs flex items-center justify-center transition-colors">+</button>
                                 </div>
                             ` : `
@@ -1836,13 +1903,13 @@
         // Pastki suzuvchi navigatsiya paneli (Bottom Dock) funksiyalari
         function setActiveDock(tab) {
             document.querySelectorAll('.dock-btn').forEach(btn => {
-                btn.classList.remove('bg-red-50', 'text-red-600');
-                btn.classList.add('text-slate-600');
+                btn.classList.remove('bg-red-600/20', 'text-red-500');
+                btn.classList.add('text-zinc-400');
             });
             const activeBtn = document.getElementById(`dock-${tab}`);
             if (activeBtn) {
-                activeBtn.classList.remove('text-slate-600');
-                activeBtn.classList.add('bg-red-50', 'text-red-600');
+                activeBtn.classList.remove('text-zinc-400');
+                activeBtn.classList.add('bg-red-600/20', 'text-red-500');
             }
         }
 
@@ -1906,12 +1973,127 @@
         }
 
         // Sahifa yuklanganda ishga tushirish
+        const defaultReviews = [
+            {
+                id: 1,
+                author: "Sardorbek T.",
+                rating: 5,
+                product: "RTX 4080 Super + Core i9 yig'ma",
+                date: "2 kun oldin",
+                text: "Abu Sahiy R blok 21-do'kondan o'zimga kuchli gaming kompyuter yig'dirdim. 15 yildan ortiq tajriba borligi darrov bilinadi — hamma simlarni chiroyli terib, test qilib berishdi. Rahmat ADMIN PC!"
+            },
+            {
+                id: 2,
+                author: "Azizjon M.",
+                rating: 5,
+                product: "ASUS ROG Swift OLED 27\" 240Hz",
+                date: "1 hafta oldin",
+                text: "Buyurtma berganimdan keyin 2 soat ichida uyimgacha yetkazib berishdi. Monitor original upakovkada, rasmiy kafolati bilan keldi. Narxlari ham bozordagidan ancha qulay."
+            },
+            {
+                id: 3,
+                author: "Dilshod R.",
+                rating: 5,
+                product: "ASUS ROG Strix G16 Noutbuk",
+                date: "2 hafta oldin",
+                text: "94 681 07 50 raqamiga telefon qilib maslahat oldim, byudjetimga mos eng zo'r variantni tavsiya qilishdi. Yetkazib berish xizmati ham juda tez ishlar ekan."
+            }
+        ];
+
+        let reviews = [];
+        try {
+            const savedReviews = localStorage.getItem('adminpc_reviews_v1');
+            reviews = savedReviews ? JSON.parse(savedReviews) : [...defaultReviews];
+        } catch (e) {
+            reviews = [...defaultReviews];
+        }
+
+        function saveReviews() {
+            try {
+                localStorage.setItem('adminpc_reviews_v1', JSON.stringify(reviews));
+            } catch (e) {}
+        }
+
+        function toggleReviewForm() {
+            const form = document.getElementById('review-form');
+            if (form) {
+                form.classList.toggle('hidden');
+            }
+        }
+
+        function renderReviews() {
+            const grid = document.getElementById('reviews-grid');
+            if (!grid) return;
+
+            grid.innerHTML = reviews.map(rev => {
+                const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+                const initials = rev.author.slice(0, 1).toUpperCase();
+                return `
+                    <div class="bg-zinc-900/80 backdrop-blur-md border border-zinc-800/90 hover:border-red-500/40 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-lg shadow-black/40 transition-all">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-9 h-9 rounded-full bg-red-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                                        ${initials}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h4 class="text-xs sm:text-sm font-extrabold text-white truncate">${rev.author}</h4>
+                                        <p class="text-[11px] text-zinc-400">${rev.date}</p>
+                                    </div>
+                                </div>
+                                <span class="text-amber-400 text-xs sm:text-sm tracking-tight shrink-0">${stars}</span>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                                "${rev.text}"
+                            </p>
+                        </div>
+
+                        ${rev.product ? `
+                            <div class="pt-2.5 border-t border-zinc-800 flex items-center gap-1.5 text-[11px] font-semibold text-red-400">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span class="truncate">Xarid: ${rev.product}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function handleAddReview(e) {
+            e.preventDefault();
+            const author = document.getElementById('review-author').value.trim();
+            const rating = parseInt(document.getElementById('review-rating').value, 10) || 5;
+            const product = document.getElementById('review-product').value.trim();
+            const text = document.getElementById('review-text').value.trim();
+
+            if (!author || !text) return;
+
+            reviews.unshift({
+                id: Date.now(),
+                author,
+                rating,
+                product,
+                date: "Hozirgina",
+                text
+            });
+
+            saveReviews();
+            renderReviews();
+            document.getElementById('review-form').reset();
+            toggleReviewForm();
+            showToast("Rahmat! Izohingiz muvaffaqiyatli qo'shildi.");
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             initSnowfall();
             renderCategories();
             renderNewArrivals();
             resetPromoAutoTimer();
             renderProducts();
+            renderReviews();
             updateCartUI();
             lucide.createIcons();
         });
