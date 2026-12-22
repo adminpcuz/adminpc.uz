@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="uz" class="overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>ADMIN PC | Kompyuter texnikasi va o'yin aksessuarlari do'koni</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+        .bg-dot-pattern {
+            background-image: radial-gradient(rgba(236, 72, 153, 0.25) 1.5px, transparent 1.5px);
+            background-size: 14px 14px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-red-600 selection:text-white overflow-x-hidden">
+
+    <!-- Animatsiyali qor yog'ish Canvas (Tugmalarga xalaqit bermaydi) -->
+    <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Toast xabarnomalar konteyneri -->
+    <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col items-end gap-2 pointer-events-none"></div>
+
+    <!-- Navigatsiya paneli (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14 sm:h-18 gap-2 sm:gap-4">
+                
+                <!-- Chap tomon: ADMIN PC Rasmiy Logotip + Katalog tugmasi -->
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <a href="#" onclick="resetFilters(event)" class="flex items-center gap-2 shrink-0 group">
+                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-gradient-to-br from-[#FF3B30] to-[#E02424] flex items-center justify-center shadow-md shadow-red-600/25 group-hover:scale-105 transition-transform">
+                            <!-- Yuborilgan rasmdagi olti burchakli "e" shaklidagi ADMIN PC logotipi -->
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M50 14L81 32V42L50 60L35 51.3V61.7L50 70.4L81 52.5V68L50 86L19 68V32L50 14ZM50 31.3L35 40L50 48.7L65 40L50 31.3Z" fill="white"/>
+                            </svg>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900">ADMIN</span>
+                            <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 ml-1">PC</span>
+                        </div>
+                    </a>
+
+                    <!-- Yagona Katalog Tugmasi -->
+                    <div class="relative shrink-0" id="catalog-dropdown-wrapper">
+                        <button id="catalog-menu-btn" onclick="toggleCatalogMenu(event)" 
+                            class="flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm shadow-red-600/20 transition-all cursor-pointer">
+                            <i data-lucide="layout-grid" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                            <span>Katalog</span>
+                            <i id="catalog-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+                        </button>
+
+                        <!-- Ochiladigan Katalog Menyusi (Mobil ekrandan chiqib ketmaydi) -->
+                        <div id="catalog-dropdown" class="hidden fixed sm:absolute left-3 sm:left-0 right-3 sm:right-auto mt-2 sm:w-64 max-w-[calc(100vw-1.5rem)] bg-white border border-slate-200 rounded-2xl shadow-2xl shadow-slate-900/20 py-2 z-50 overflow-hidden">
+                            <div class="px-4 py-2 border-b border-slate-100 flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Bo'limni tanlang</span>
+                                <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                            </div>
+                            <div id="category-tabs" class="flex flex-col py-1 max-h-[60vh] overflow-y-auto">
+                                <!-- JS orqali to'ldiriladi -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Qidiruv paneli (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-2">
+                    <div class="relative w-full">
+                        <input type="text" id="search-input" placeholder="Mahsulot qidirish (RTX 4080, Ryzen, Monitor)..." 
+                            class="w-full bg-slate-100 border border-slate-200 text-sm rounded-xl pl-9 pr-4 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-red-600 transition-all">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                    </div>
+                </div>
+
+                <!-- O'ng tugmalar: Mahsulot qo'shish & Savatcha -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <button onclick="openAddProductModal()" title="Yangi mahsulot qo'shish"
+                        class="flex items-center justify-center gap-1.5 p-2 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-xs sm:text-sm font-semibold text-red-600 transition-all active:scale-95">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Qo'shish</span>
+                    </button>
+
+                    <button onclick="toggleCart()" 
+                        class="relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-900 hover:bg-red-600 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all active:scale-95">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Savatcha</span>
+                        <span id="cart-badge" class="bg-red-600 text-white text-[11px] font-extrabold px-1.5 py-0.2 rounded-full min-w-[18px] text-center">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobil Qidiruv paneli -->
+            <div class="pb-2.5 md:hidden">
+                <div class="relative w-full">
+                    <input type="text" id="mobile-search-input" placeholder="Mahsulot qidirish..." 
+                        class="w-full bg-slate-100 border border-slate-200 text-xs sm:text-sm rounded-xl pl-9 pr-8 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-red-600">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 p-0.5">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Asosiy Kontent -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8">
+
+        <!-- Ixcham Hero Banner (Telefonda ekranning hammasini egallab olmaydi) -->
+        <section id="hero-section" class="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-slate-200 p-4 sm:p-8 lg:p-10 shadow-sm">
+            <div class="absolute -top-20 -right-20 w-64 h-64 bg-red-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
+                <div class="lg:col-span-7 space-y-3 sm:space-y-4">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-red-600 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></span>
+                        ADMIN PC — Rasmiy Do'kon
+                    </div>
+                    <h1 class="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                        Orzuingizdagi <span class="text-red-600">Gaming PC</span> ni bugun yig'ing!
+                    </h1>
+                    <p class="text-slate-600 text-xs sm:text-sm max-w-xl leading-relaxed">
+                        Eng so'nggi NVIDIA RTX videokartalar, Intel Core va AMD Ryzen protsessorlari hamda professional aksessuarlar. Toshkent bo'ylab 2 soatda yetkazib berish!
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                        <a href="#catalog-section" class="inline-flex items-center gap-1.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-red-600/20 transition-all">
+                            <i data-lucide="zap" class="w-4 h-4"></i>
+                            Xarid qilish
+                        </a>
+                        <button onclick="filterByCategory('Videokartalar')" class="inline-flex items-center gap-1.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition-all">
+                            Videokartalar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Featured Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-lg relative group">
+                        <div class="aspect-video rounded-xl overflow-hidden bg-white border border-slate-200 mb-4 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/600x400/f8fafc/dc2626?text=ADMIN+PC+RTX+4080'"
+                                 alt="Gaming PC" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-xs text-red-600 font-semibold">ADMIN PC Maxsus To'plam</p>
+                                <h3 class="text-lg font-bold text-slate-900">AdminBeast RTX 4080 Edition</h3>
+                                <p class="text-base font-extrabold text-red-600 mt-1">28 500 000 so'm</p>
+                            </div>
+                            <button onclick="addFeaturedToCart()" class="p-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold transition-all shadow-lg shadow-red-600/25" title="Savatga qo'shish">
+                                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+        <!-- Yangiliklar bo'limi (Siz yuborgan rasmdagi kabi animatsiyali 5 ta banner-karusel) -->
+        <section id="new-arrivals-section" class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-extrabold uppercase tracking-wider shadow-xs">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        Yangi
+                    </span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Yangiliklar</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">ADMIN PC do'konidagi eng so'nggi 5 ta maxsus taklif</p>
+                    </div>
+                </div>
+                <button onclick="document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' })"
+                    class="text-xs sm:text-sm font-bold text-red-600 hover:text-red-700 shrink-0">
+                    Barchasi →
+                </button>
+            </div>
+
+            <!-- Peek-Carousel (Chap tomonda oldingi slayd cheti ko'rinib turadigan keng bannerlar) -->
+            <div class="relative -mx-3 sm:-mx-6 lg:-mx-8 overflow-hidden select-none">
+                <div id="promo-carousel-track" class="flex items-stretch gap-3 sm:gap-5 px-3 sm:px-6 lg:px-8 transition-transform duration-700 ease-out">
+                    <!-- JS orqali 5 ta animatsiyali slayd chiziladi -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Afzalliklar (Badges) -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            <div class="bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="truck" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Tez yetkazish</h4>
+                    <p class="text-[11px] text-slate-500 truncate">Toshkent 2 soatda</p>
+                </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Rasmiy kafolat</h4>
+                    <p class="text-[11px] text-slate-500 truncate">1 — 3 yilgacha</p>
+                </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="wrench" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Bepul yig'ish</h4>
+                    <p class="text-[11px] text-slate-500 truncate">Komplekt olinsa</p>
+                </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="credit-card" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Qulay to'lov</h4>
+                    <p class="text-[11px] text-slate-500 truncate">Naqd, Click, Payme</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mahsulotlar Katalogi -->
+        <section id="catalog-section" class="space-y-4">
+            <!-- Sarlavha va Saralash -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-3 sm:p-4">
+                <div class="flex items-center gap-2 min-w-0">
+                    <h2 id="catalog-title" class="text-base sm:text-xl font-extrabold text-slate-900 truncate">Barcha mahsulotlar</h2>
+                    <span id="product-count-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200 shrink-0">8 ta</span>
+                </div>
+
+                <!-- Saralash (Sort) -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <select id="sort-select" onchange="renderProducts()" class="bg-slate-50 border border-slate-200 text-xs sm:text-sm rounded-lg sm:rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-2 text-slate-800 font-medium focus:outline-none focus:border-red-600">
+                        <option value="default">Ommabop</option>
+                        <option value="price-asc">Arzonroqdan</option>
+                        <option value="price-desc">Qimmatroqdan</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Ixcham Mahsulotlar Grid (Telefonda 2 ta yonma-yon, Desktopda 4-5 ta) -->
+            <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4">
+                <!-- JS orqali ixcham mahsulot kartochkalari yaratiladi -->
+            </div>
+
+            <!-- Bo'sh natija xabari -->
+            <div id="empty-state" class="hidden text-center py-12 px-4 bg-white rounded-2xl border border-slate-200">
+                <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="search-x" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-base font-bold text-slate-900">Mahsulot topilmadi</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">Qidiruv so'zini o'zgartirib ko'ring yoki barcha toifalarni tanlang.</p>
+                <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-red-600 text-white font-semibold text-xs sm:text-sm hover:bg-red-700 transition-all">
+                    Filtrlarni tozalash
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#FF3B30] to-[#E02424] flex items-center justify-center shadow-sm shadow-red-600/20">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M50 14L81 32V42L50 60L35 51.3V61.7L50 70.4L81 52.5V68L50 86L19 68V32L50 14ZM50 31.3L35 40L50 48.7L65 40L50 31.3Z" fill="white"/>
+                            </svg>
+                        </div>
+                        <span class="text-base font-extrabold text-slate-900">ADMIN PC</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        O'zbekistondagi ishonchli kompyuter texnikasi, gaming aksessuarlar va professional ish stansiyalari do'koni.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Bo'limlar</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+                        <li><button onclick="filterByCategory('Protsessorlar')" class="hover:text-red-600 transition-colors">Protsessorlar (CPU)</button></li>
+                        <li><button onclick="filterByCategory('Videokartalar')" class="hover:text-red-600 transition-colors">Videokartalar (GPU)</button></li>
+                        <li><button onclick="filterByCategory('Operativ xotira')" class="hover:text-red-600 transition-colors">Operativ xotira (RAM)</button></li>
+                        <li><button onclick="filterByCategory('Noutbuklar')" class="hover:text-red-600 transition-colors">Gaming Noutbuklar</button></li>
+                        <li><button onclick="filterByCategory('Monitorlar')" class="hover:text-red-600 transition-colors">Monitorlar</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Aloqa va Manzil</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-red-600 shrink-0 mt-0.5"></i>
+                            <span>Toshkent sh., Malika savdo majmuasi, B-blok 24-do'kon</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-red-600 shrink-0"></i>
+                            <span>+998 (90) 123-45-67</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-red-600 shrink-0"></i>
+                            <span>Har kuni: 09:00 — 21:00</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Yetkazib berish</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Toshkent shahri ichida 500 000 so'mdan yuqori xaridlar uchun yetkazib berish bepul. Viloyatlarga 1-2 kun ichida yetkaziladi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- To'lov tizimlari logotiplari (UZCARD, VISA, Mastercard, HUMO) -->
+            <div class="border-t border-slate-100 mt-8 pt-6 flex flex-wrap items-center justify-center sm:justify-between gap-4">
+                <span class="text-xs font-semibold text-slate-400">Qabul qilinadigan to'lov tizimlari:</span>
+                <div class="flex flex-wrap items-center gap-4 sm:gap-7">
+                    <!-- UZCARD -->
+                    <span class="text-sm sm:text-base font-black tracking-wider text-[#002D72] select-none">UZCARD</span>
+                    <!-- VISA -->
+                    <span class="text-sm sm:text-base font-black italic tracking-tight text-[#1A1F71] select-none">VISA</span>
+                    <!-- Mastercard -->
+                    <div class="flex items-center select-none" title="Mastercard">
+                        <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#EB001B] inline-block"></span>
+                        <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#F79E1B] -ml-2.5 inline-block opacity-90"></span>
+                    </div>
+                    <!-- HUMO -->
+                    <span class="text-sm sm:text-base font-black tracking-wider text-[#B8860B] select-none">HUMO</span>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-100 mt-6 pt-5 pb-24 sm:pb-24 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                <p>&copy; 2025 ADMIN PC. Barcha huquqlar himoyalangan.</p>
+                <button onclick="resetDemoData()" class="text-slate-400 hover:text-red-600 underline text-[11px]">Boshlang'ich katalogga qaytarish</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- SUZUVCHI PASTKI NAVIGATSIYA PANELI (Bottom Dock) -->
+    <!-- ========================================== -->
+    <nav aria-label="Pastki navigatsiya" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-full shadow-2xl shadow-slate-900/15 px-2 py-1.5">
+        <div class="grid grid-cols-5 items-center gap-1">
+            <button id="dock-home" onclick="setActiveDock('home'); window.scrollTo({ top: 0, behavior: 'smooth' });"
+                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full bg-red-50 text-red-600 transition-all">
+                <i data-lucide="home" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[10px] sm:text-[11px] font-bold mt-0.5 truncate">Bosh sahifa</span>
+            </button>
+
+            <button id="dock-catalog" onclick="setActiveDock('catalog'); document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });"
+                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-slate-600 hover:text-red-600 hover:bg-slate-50 transition-all">
+                <i data-lucide="layout-grid" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[10px] sm:text-[11px] font-semibold mt-0.5 truncate">Katalog</span>
+            </button>
+
+            <button id="dock-search" onclick="setActiveDock('search'); focusSearchInput();"
+                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-slate-600 hover:text-red-600 hover:bg-slate-50 transition-all">
+                <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[10px] sm:text-[11px] font-semibold mt-0.5 truncate">Qidirish</span>
+            </button>
+
+            <button id="dock-cart" onclick="setActiveDock('cart'); toggleCart();"
+                class="dock-btn relative flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-slate-600 hover:text-red-600 hover:bg-slate-50 transition-all">
+                <div class="relative">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span id="dock-cart-badge" class="hidden absolute -top-1.5 -right-2 bg-red-600 text-white text-[9px] font-extrabold px-1 rounded-full min-w-[14px] text-center">0</span>
+                </div>
+                <span class="text-[10px] sm:text-[11px] font-semibold mt-0.5 truncate">Savat</span>
+            </button>
+
+            <button id="dock-profile" onclick="setActiveDock('profile'); openProfileModal();"
+                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-slate-600 hover:text-red-600 hover:bg-slate-50 transition-all">
+                <i data-lucide="user" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[10px] sm:text-[11px] font-semibold mt-0.5 truncate">Profil</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- YORDAM KERAKMI? SUZUVCHI WIDGET VA OYNA -->
+    <!-- ========================================== -->
+    <div id="support-widget-wrapper" class="fixed bottom-20 sm:bottom-6 right-3 sm:right-6 z-40 flex flex-col items-end">
+        <!-- Yordam oynasi -->
+        <div id="support-popover" class="hidden mb-3 w-[calc(100vw-1.5rem)] max-w-[330px] bg-white border border-slate-200 rounded-3xl shadow-2xl shadow-slate-900/20 p-5 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Yordam kerakmi?</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">Savolingiz bo'lsa, bizga yozing yoki qo'ng'iroq qiling.</p>
+                </div>
+                <button onclick="toggleSupportPopover()" class="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Aloqa tugmalari -->
+            <div class="space-y-2">
+                <a href="https://t.me/" target="_blank" rel="noopener noreferrer"
+                    class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm shadow-red-600/20 transition-all">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Telegramda yozish
+                </a>
+                <a href="tel:+998901234567"
+                    class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="phone" class="w-4 h-4 text-red-600"></i>
+                    Qo'ng'iroq qilish
+                </a>
+                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+                    class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="instagram" class="w-4 h-4 text-red-600"></i>
+                    Instagram
+                </a>
+            </div>
+
+            <!-- Ko'p beriladigan savollar (Accordion) -->
+            <div class="divide-y divide-slate-100 border-t border-slate-100 pt-1 text-left">
+                <div class="py-2.5">
+                    <button type="button" onclick="toggleFaqItem(0)" class="w-full flex items-center justify-between gap-2 text-left text-xs font-bold text-slate-900 hover:text-red-600 transition-colors">
+                        <span>Yetkazish qancha vaqt oladi?</span>
+                        <span id="faq-icon-0" class="text-base font-bold text-slate-400 leading-none">+</span>
+                    </button>
+                    <p id="faq-ans-0" class="hidden text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+                        Toshkent shahri bo'ylab buyurtmalar 2 soat ichida yetkaziladi. Viloyatlarga esa 1–2 ish kuni ichida yetib boradi.
+                    </p>
+                </div>
+
+                <div class="py-2.5">
+                    <button type="button" onclick="toggleFaqItem(1)" class="w-full flex items-center justify-between gap-2 text-left text-xs font-bold text-slate-900 hover:text-red-600 transition-colors">
+                        <span>Qanday to'lov turlari bor?</span>
+                        <span id="faq-icon-1" class="text-base font-bold text-slate-400 leading-none">+</span>
+                    </button>
+                    <p id="faq-ans-1" class="hidden text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+                        Naqd pul, UZCARD, HUMO, VISA, Mastercard hamda Click va Payme ilovalari orqali to'lov qilishingiz mumkin.
+                    </p>
+                </div>
+
+                <div class="py-2.5">
+                    <button type="button" onclick="toggleFaqItem(2)" class="w-full flex items-center justify-between gap-2 text-left text-xs font-bold text-slate-900 hover:text-red-600 transition-colors">
+                        <span>Mahsulotlar originalmi va kafolati bormi?</span>
+                        <span id="faq-icon-2" class="text-base font-bold text-slate-400 leading-none">+</span>
+                    </button>
+                    <p id="faq-ans-2" class="hidden text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+                        Ha, ADMIN PC do'konidagi barcha kompyuter qismlari 100% yangi, original va 1 yildan 3 yilgacha rasmiy kafolatga ega.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suzuvchi Chat Tugmasi -->
+        <button id="support-fab-btn" onclick="toggleSupportPopover()" aria-label="Yordam markazi"
+            class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900 hover:bg-red-600 text-white border-2 border-white shadow-xl shadow-slate-900/25 flex items-center justify-center transition-all active:scale-95">
+            <i id="support-fab-icon" data-lucide="message-square" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 4: FOYDALANUVCHI PROFILI MODALI -->
+    <!-- ========================================== -->
+    <div id="profile-modal" onclick="if(event.target===this) closeProfileModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white border border-slate-200 rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center font-extrabold">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Mijoz Profili</h3>
+                        <p class="text-[11px] text-slate-500">ADMIN PC Shaxsiy kabinet</p>
+                    </div>
+                </div>
+                <button onclick="closeProfileModal()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="space-y-2.5 text-xs text-slate-600">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                    <span>Savatchadagi mahsulotlar:</span>
+                    <span id="profile-cart-count" class="font-extrabold text-red-600">0 ta</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                    <span>Status:</span>
+                    <span class="font-bold text-slate-900">ADMIN PC Mijoz</span>
+                </div>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button onclick="closeProfileModal(); openAddProductModal();" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all">
+                    + Mahsulot qo'shish
+                </button>
+                <button onclick="closeProfileModal(); toggleCart();" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition-all">
+                    Savatga o'tish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: MAHSULOT TAFSILOTLARI (Product Detail) -->
+    <!-- ========================================== -->
+    <div id="product-modal" onclick="if(event.target===this) closeProductModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="flex items-center justify-between px-4 py-3 sm:px-5 sm:py-4 border-b border-slate-100 shrink-0">
+                <span id="modal-category" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-red-50 text-red-600 border border-red-200">Toifa</span>
+                <button onclick="closeProductModal()" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-center overflow-y-auto">
+                <div id="modal-visual-box" class="h-44 sm:h-52 rounded-2xl bg-slate-50 overflow-hidden border border-slate-200 flex items-center justify-center p-4">
+                    <!-- JS orqali rasm yoki SVG joylanadi -->
+                </div>
+                <div class="space-y-3 sm:space-y-4">
+                    <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">Mahsulot nomi</h3>
+                    <div class="flex items-baseline gap-2.5">
+                        <span id="modal-price" class="text-xl sm:text-2xl font-extrabold text-red-600">0 so'm</span>
+                        <span id="modal-old-price" class="text-xs sm:text-sm text-slate-400 line-through hidden">0 so'm</span>
+                    </div>
+                    <p id="modal-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">Tavsif</p>
+                    
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-1.5">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Texnik xususiyatlari:</h4>
+                        <ul id="modal-specs" class="space-y-1 text-xs sm:text-sm text-slate-800">
+                            <!-- JS orqali -->
+                        </ul>
+                    </div>
+
+                    <button id="modal-add-btn" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-red-600/20 transition-all">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        Savatga qo'shish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: YANGI MAHSULOT QO'SHISH (Seller/Admin) -->
+    <!-- ========================================== -->
+    <div id="add-product-modal" onclick="if(event.target===this) closeAddProductModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl max-w-md w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="flex items-center justify-between px-4 py-3.5 sm:px-5 sm:py-4 border-b border-slate-100 shrink-0">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="package-plus" class="w-5 h-5 text-red-600"></i>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900">Yangi mahsulot qo'shish</h3>
+                </div>
+                <button onclick="closeAddProductModal()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="add-product-form" onsubmit="handleAddProduct(event)" class="p-4 sm:p-5 space-y-3.5 overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Mahsulot nomi *</label>
+                    <input type="text" id="new-name" required placeholder="Masalan: ASUS ROG Strix RTX 4090" 
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-red-600">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Bo'lim *</label>
+                        <select id="new-category" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-red-600">
+                            <option value="Protsessorlar">Protsessorlar</option>
+                            <option value="Videokartalar">Videokartalar</option>
+                            <option value="Operativ xotira">Operativ xotira</option>
+                            <option value="Noutbuklar">Noutbuklar</option>
+                            <option value="Monitorlar">Monitorlar</option>
+                            <option value="Periferiya">Periferiya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Narxi (so'm) *</label>
+                        <input type="number" id="new-price" required min="10000" step="1000" placeholder="15500000" 
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-red-600">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Texnik xususiyatlar (vergul bilan) *</label>
+                    <input type="text" id="new-specs" required placeholder="24GB GDDR6X, 384-bit, DLSS 3.5" 
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-red-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Rasm havolasi (ixtiyoriy)</label>
+                    <input type="url" id="new-image" placeholder="Bo'sh qoldirilsa avtomatik ikonka qo'yiladi" 
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-red-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Qisqacha tavsif</label>
+                    <textarea id="new-desc" rows="2" placeholder="Mahsulot haqida qo'shimcha ma'lumot..." 
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-red-600"></textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-2.5">
+                    <button type="button" onclick="closeAddProductModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-200">Bekor qilish</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-red-600/20">Katalogga qo'shish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE-OVER SAVATCHA (Shopping Cart Drawer) -->
+    <!-- ========================================== -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Savatcha Header -->
+        <div class="px-4 py-3.5 sm:p-5 border-b border-slate-100 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-red-600"></i>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Savatchangiz</h3>
+            </div>
+            <button onclick="toggleCart()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Savatcha Mahsulotlari -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+            <!-- JS orqali to'ldiriladi -->
+        </div>
+
+        <!-- Buyurtma berish bo'limi (Checkout Footer) -->
+        <div id="cart-footer" class="p-4 sm:p-5 border-t border-slate-200 bg-slate-50 space-y-3 shrink-0">
+            <div class="flex items-center justify-between">
+                <span class="text-xs sm:text-sm font-medium text-slate-600">Jami to'lov:</span>
+                <span id="cart-total-price" class="text-lg sm:text-xl font-extrabold text-red-600">0 so'm</span>
+            </div>
+
+            <!-- Tezkor buyurtma formasi -->
+            <form id="checkout-form" onsubmit="handleCheckout(event)" class="space-y-2.5 pt-2.5 border-t border-slate-200">
+                <p class="text-[11px] font-bold text-red-600 uppercase tracking-wider">Buyurtmani rasmiylashtirish</p>
+                <input type="text" id="customer-name" required placeholder="Ismingiz (masalan: Sardor)" 
+                    class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-red-600">
+                <input type="tel" id="customer-phone" required placeholder="Telefon (+998 90 123 45 67)" 
+                    class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-red-600">
+                <input type="text" id="customer-address" required placeholder="Manzil (Shahar, tuman, ko'cha)" 
+                    class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-red-600">
+                
+                <button type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-red-600/20 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    Buyurtmani tasdiqlash
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- MODAL 3: BUYURTMA TASDIQLANDI XABARI -->
+    <!-- ========================================== -->
+    <div id="order-success-modal" onclick="if(event.target===this) closeSuccessModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white border border-red-200 rounded-2xl sm:rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+            <div class="w-14 h-14 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto">
+                <i data-lucide="check-circle" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">Buyurtmangiz qabul qilindi!</h3>
+            <p id="order-success-details" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                ADMIN PC operatori tez orada siz bilan bog'lanadi.
+            </p>
+            <button onclick="closeSuccessModal()" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition-all">
+                Ajoyib, rahmat!
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Mantiq -->
+    <script>
+        // Har bir toifa uchun hech qachon sinmaydigan yuqori sifatli SVG illyustratsiyalar
+        function getCategorySVG(category, sizeClass = "w-20 h-20 sm:w-24 sm:h-24") {
+            const svgs = {
+                "Videokartalar": `
+                    <svg class="${sizeClass}" viewBox="0 0 120 90" fill="none">
+                        <rect x="8" y="18" width="104" height="54" rx="8" fill="#1E293B" stroke="#DC2626" stroke-width="2.5"/>
+                        <rect x="4" y="12" width="6" height="66" rx="2" fill="#94A3B8"/>
+                        <circle cx="38" cy="45" r="17" fill="#0F172A" stroke="#EF4444" stroke-width="2.5"/>
+                        <circle cx="38" cy="45" r="5" fill="#DC2626"/>
+                        <circle cx="82" cy="45" r="17" fill="#0F172A" stroke="#EF4444" stroke-width="2.5"/>
+                        <circle cx="82" cy="45" r="5" fill="#DC2626"/>
+                        <rect x="24" y="72" width="44" height="5" rx="1.5" fill="#F59E0B"/>
+                    </svg>`,
+                "Protsessorlar": `
+                    <svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+                        <rect x="20" y="20" width="60" height="60" rx="8" fill="#1E293B" stroke="#DC2626" stroke-width="2.5"/>
+                        <rect x="32" y="32" width="36" height="36" rx="4" fill="#CBD5E1"/>
+                        <rect x="40" y="40" width="20" height="20" rx="2" fill="#DC2626" fill-opacity="0.85"/>
+                        <path d="M30 12V20M42 12V20M58 12V20M70 12V20M30 80V88M42 80V88M58 80V88M70 80V88M12 30H20M12 42H20M12 58H20M12 70H20M80 30H88M80 42H88M80 58H88M80 70H88" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`,
+                "Operativ xotira": `
+                    <svg class="${sizeClass}" viewBox="0 0 120 80" fill="none">
+                        <rect x="10" y="22" width="100" height="32" rx="5" fill="#1E293B" stroke="#DC2626" stroke-width="2.5"/>
+                        <rect x="14" y="18" width="92" height="6" rx="2" fill="#EF4444"/>
+                        <rect x="22" y="30" width="14" height="16" rx="2" fill="#334155"/>
+                        <rect x="42" y="30" width="14" height="16" rx="2" fill="#334155"/>
+                        <rect x="64" y="30" width="14" height="16" rx="2" fill="#334155"/>
+                        <rect x="84" y="30" width="14" height="16" rx="2" fill="#334155"/>
+                        <rect x="18" y="54" width="84" height="5" rx="1.5" fill="#F59E0B"/>
+                    </svg>`,
+                "Monitorlar": `
+                    <svg class="${sizeClass}" viewBox="0 0 120 100" fill="none">
+                        <rect x="12" y="12" width="96" height="60" rx="7" fill="#0F172A" stroke="#1E293B" stroke-width="3"/>
+                        <rect x="18" y="18" width="84" height="48" rx="4" fill="#1E293B"/>
+                        <path d="M24 56L48 34L66 48L84 28L96 42" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M52 72L48 86H72L68 86L68 72" fill="#475569"/>
+                        <rect x="38" y="85" width="44" height="5" rx="2.5" fill="#DC2626"/>
+                    </svg>`,
+                "Noutbuklar": `
+                    <svg class="${sizeClass}" viewBox="0 0 120 90" fill="none">
+                        <rect x="20" y="14" width="80" height="52" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="3"/>
+                        <rect x="26" y="20" width="68" height="40" rx="3" fill="#1E293B"/>
+                        <polygon points="60,28 74,48 46,48" fill="#DC2626"/>
+                        <path d="M10 66H110L104 75H16L10 66Z" fill="#334155"/>
+                        <rect x="48" y="68" width="24" height="3" rx="1.5" fill="#EF4444"/>
+                    </svg>`,
+                "Periferiya": `
+                    <svg class="${sizeClass}" viewBox="0 0 100 100" fill="none">
+                        <rect x="30" y="16" width="40" height="68" rx="20" fill="#1E293B" stroke="#DC2626" stroke-width="2.5"/>
+                        <line x1="50" y1="16" x2="50" y2="42" stroke="#475569" stroke-width="2"/>
+                        <rect x="47" y="26" width="6" height="12" rx="3" fill="#EF4444"/>
+                        <path d="M36 62C42 68 58 68 64 62" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`
+            };
+            return svgs[category] || svgs["Protsessorlar"];
+        }
+
+        // Boshlang'ich mahsulotlar bazasi
+        const defaultProducts = [
+            {
+                id: 1,
+                name: "NVIDIA GeForce RTX 4080 Super 16GB",
+                category: "Videokartalar",
+                price: 14800000,
+                oldPrice: 16200000,
+                discount: "-9%",
+                image: "",
+                specs: ["16GB GDDR6X", "256-bit shina", "DLSS 3.5 & Ray Tracing"],
+                description: "4K o'yinlar va og'ir 3D modellashtirish uchun eng yuqori unumdorlikka ega flagman videokarta."
+            },
+            {
+                id: 2,
+                name: "Intel Core i9-14900K (6.0 GHz)",
+                category: "Protsessorlar",
+                price: 7650000,
+                oldPrice: 8200000,
+                discount: "-7%",
+                image: "",
+                specs: ["24 yadro / 32 oqim", "Maks. 6.0 GHz", "Soket LGA 1700"],
+                description: "Professional geymerlar va kontent yaratuvchilar uchun eng kuchli desktop protsessor."
+            },
+            {
+                id: 3,
+                name: "AMD Ryzen 7 7800X3D Gaming CPU",
+                category: "Protsessorlar",
+                price: 5400000,
+                oldPrice: null,
+                discount: "TOP",
+                image: "",
+                specs: ["8 yadro / 16 oqim", "96MB 3D V-Cache", "Soket AM5"],
+                description: "O'yinlarda maksimal FPS olish uchun dunyodagi eng samarali va tejamkor protsessor."
+            },
+            {
+                id: 4,
+                name: "Kingston FURY Beast RGB 32GB DDR5",
+                category: "Operativ xotira",
+                price: 1650000,
+                oldPrice: 1850000,
+                discount: "-11%",
+                image: "",
+                specs: ["32GB (2x16GB)", "6000 MHz DDR5", "CL36 RGB"],
+                description: "Yorqin RGB yoritgichli va yuqori tezlikdagi DDR5 operativ xotira to'plami."
+            },
+            {
+                id: 5,
+                name: "ASUS ROG Swift OLED 27\" 240Hz",
+                category: "Monitorlar",
+                price: 11200000,
+                oldPrice: 12500000,
+                discount: "-10%",
+                image: "",
+                specs: ["27\" QHD OLED", "240Hz / 0.03ms", "G-SYNC HDR10"],
+                description: "Cheksiz kontrast va 0.03ms tezkorlikka ega professional kibersport OLED monitori."
+            },
+            {
+                id: 6,
+                name: "ASUS ROG Strix G16 Gaming Noutbuk",
+                category: "Noutbuklar",
+                price: 19900000,
+                oldPrice: 21500000,
+                discount: "-8%",
+                image: "",
+                specs: ["Core i7-13650HX", "RTX 4070 8GB", "16GB / 1TB SSD"],
+                description: "Har qanday zamonaviy o'yinlarni yuqori sozlamalarda ko'taradigan kuchli gaming noutbuk."
+            },
+            {
+                id: 7,
+                name: "Logitech G Pro X Superlight 2",
+                category: "Periferiya",
+                price: 1890000,
+                oldPrice: null,
+                discount: "YANGI",
+                image: "",
+                specs: ["Vazni: 60 gramm", "HERO 2 (32K DPI)", "95 soat batareya"],
+                description: "Kibersportchilar tanlovi — o'ta yengil va o'ta aniq simsiz o'yin sichqonchasi."
+            },
+            {
+                id: 8,
+                name: "Keychron Q1 Pro Mechanical Keyboard",
+                category: "Periferiya",
+                price: 2250000,
+                oldPrice: 2500000,
+                discount: "-10%",
+                image: "",
+                specs: ["Alyuminiy korpus", "Red Switches", "Bluetooth + Type-C"],
+                description: "Yozish va o'ynash uchun mukammal akustikaga ega premium mexanik klaviatura."
+            }
+        ];
+
+        // LocalStorage dan xavfsiz yuklash
+        let products = [];
+        let cart = [];
+
+        try {
+            const savedProducts = localStorage.getItem('adminpc_products_v2');
+            products = savedProducts ? JSON.parse(savedProducts) : [...defaultProducts];
+        } catch (e) {
+            products = [...defaultProducts];
+        }
+
+        try {
+            const savedCart = localStorage.getItem('adminpc_cart_v2');
+            cart = savedCart ? JSON.parse(savedCart) : [];
+        } catch (e) {
+            cart = [];
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('adminpc_products_v2', JSON.stringify(products));
+                localStorage.setItem('adminpc_cart_v2', JSON.stringify(cart));
+            } catch (e) {
+                // Storage bloklangan bo'lsa ham xato bermaydi
+            }
+        }
+
+        function resetDemoData() {
+            products = [...defaultProducts];
+            saveState();
+            resetFilters();
+            showToast("Boshlang'ich mahsulotlar ro'yxati tiklandi!");
+        }
+
+        const categories = [
+            "Barchasi",
+            "Protsessorlar",
+            "Videokartalar",
+            "Operativ xotira",
+            "Noutbuklar",
+            "Monitorlar",
+            "Periferiya"
+        ];
+
+        const categoryIcons = {
+            "Barchasi": "layers",
+            "Protsessorlar": "cpu",
+            "Videokartalar": "monitor-play",
+            "Operativ xotira": "memory-stick",
+            "Noutbuklar": "laptop",
+            "Monitorlar": "monitor",
+            "Periferiya": "mouse"
+        };
+
+        let selectedCategory = "Barchasi";
+        let searchQuery = "";
+
+        // Narxni chiroyli formatlash
+        function formatPrice(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+        }
+
+        // Katalog menyusini ochish/yopish
+        function toggleCatalogMenu(event) {
+            if (event) event.stopPropagation();
+            const dropdown = document.getElementById('catalog-dropdown');
+            const chevron = document.getElementById('catalog-chevron');
+            const isHidden = dropdown.classList.contains('hidden');
+
+            if (isHidden) {
+                dropdown.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                dropdown.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        function closeCatalogMenu() {
+            const dropdown = document.getElementById('catalog-dropdown');
+            const chevron = document.getElementById('catalog-chevron');
+            if (dropdown && !dropdown.classList.contains('hidden')) {
+                dropdown.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('catalog-dropdown-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                closeCatalogMenu();
+            }
+        });
+
+        // Katalog menyusidagi toifalarni chizish
+        function renderCategories() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = categories.map(cat => {
+                const isActive = selectedCategory === cat;
+                const iconName = categoryIcons[cat] || "tag";
+                return `
+                    <button onclick="filterByCategory('${cat}')" 
+                        class="w-full px-4 py-2.5 text-left text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors ${
+                            isActive 
+                            ? 'bg-red-50 text-red-600' 
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-red-600'
+                        }">
+                        <span class="flex items-center gap-2.5">
+                            <i data-lucide="${iconName}" class="w-4 h-4 ${isActive ? 'text-red-600' : 'text-slate-400'}"></i>
+                            <span>${cat}</span>
+                        </span>
+                        ${isActive ? '<i data-lucide="check" class="w-4 h-4 text-red-600"></i>' : ''}
+                    </button>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterByCategory(cat) {
+            selectedCategory = cat;
+            document.getElementById('catalog-title').textContent = cat === "Barchasi" ? "Barcha mahsulotlar" : cat;
+            closeCatalogMenu();
+            renderCategories();
+            renderProducts();
+            const catalogEl = document.getElementById('catalog-section');
+            if (catalogEl) {
+                catalogEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function resetFilters(e) {
+            if (e) e.preventDefault();
+            selectedCategory = "Barchasi";
+            searchQuery = "";
+            document.getElementById('search-input').value = "";
+            document.getElementById('mobile-search-input').value = "";
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (clearBtn) clearBtn.classList.add('hidden');
+            document.getElementById('sort-select').value = "default";
+            document.getElementById('catalog-title').textContent = "Barcha mahsulotlar";
+            renderCategories();
+            renderProducts();
+        }
+
+        // Mahsulot uchun rasm yoki SVG vizualini qaytarish
+        function renderProductVisual(product, isModal = false) {
+            const sizeClass = isModal ? "w-28 h-28 sm:w-32 sm:h-32" : "w-20 h-20 sm:w-24 sm:h-24";
+            if (product && product.image) {
+                const safeCategory = encodeURIComponent(product.category || 'ADMIN PC');
+                return `
+                    <img src="${product.image}"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/f8fafc/dc2626?text=${safeCategory}';"
+                         alt="${product.name}"
+                         class="w-full h-full object-cover rounded-lg">
+                `;
+            }
+            return getCategorySVG(product ? product.category : "Protsessorlar", sizeClass);
+        }
+
+        // Mahsulotlar kartochkalarini ekranga chiqarish
+        const promoNewsSlides = [
+            {
+                id: 101,
+                productId: 6,
+                badge: "HOME FOR GAMERS",
+                bgText: "PS5 PRO",
+                titleStart: "PS5 Pro bilan o‘yinlardan",
+                titleHighlight: "yanada ko‘proq zavq oling!",
+                subtitle: "4K 120Hz Ray Tracing, 2TB ultra-tezkor SSD va DualSense geympad",
+                price: 9450000,
+                gradient: "from-fuchsia-100 via-pink-50 to-white",
+                accentBg: "bg-[#FF007A] hover:bg-[#E0006B]",
+                highlightText: "text-[#FF007A]",
+                glowColor: "bg-fuchsia-500/25",
+                svg: `
+                    <svg class="w-40 h-40 sm:w-56 sm:h-56 drop-shadow-2xl animate-float-slow" viewBox="0 0 220 200" fill="none">
+                        <!-- PS5 Konsol -->
+                        <path d="M72 22C72 18 76 15 80 16L114 26V174L72 182V22Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                        <path d="M98 21L122 28V172L98 176V21Z" fill="#0F172A"/>
+                        <path d="M114 26L134 32C138 33 140 37 140 41V163C140 167 137 170 133 171L114 174V26Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+                        <!-- Neon ko'k chiziq -->
+                        <path d="M113 28V172" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Qora uchta qovurg'a chiziq -->
+                        <path d="M72 82L114 94M72 90L114 102M72 98L114 110" stroke="#0F172A" stroke-width="3.5"/>
+                        <!-- Taglik -->
+                        <ellipse cx="106" cy="183" rx="36" ry="6" fill="#334155"/>
+                        <!-- DualSense Geympad -->
+                        <g transform="translate(115, 118)">
+                            <rect x="10" y="14" width="66" height="34" rx="17" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                            <path d="M24 22H34M29 17V27" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="58" cy="20" r="2.5" fill="#EC4899"/>
+                            <circle cx="64" cy="25" r="2.5" fill="#EF4444"/>
+                            <circle cx="58" cy="30" r="2.5" fill="#3B82F6"/>
+                            <circle cx="52" cy="25" r="2.5" fill="#10B981"/>
+                            <circle cx="35" cy="36" r="5" fill="#1E293B"/>
+                            <circle cx="51" cy="36" r="5" fill="#1E293B"/>
+                        </g>
+                    </svg>`
+            },
+            {
+                id: 102,
+                productId: 1,
+                badge: "RTX 4080 SUPER",
+                bgText: "GEFORCE",
+                titleStart: "NVIDIA RTX 4080 bilan",
+                titleHighlight: "maksimal FPS va 4K grafik!",
+                subtitle: "16GB GDDR6X xotira, DLSS 3.5 va sovutish tizimi endi sotuvda",
+                price: 14800000,
+                gradient: "from-rose-100 via-red-50 to-white",
+                accentBg: "bg-red-600 hover:bg-red-700",
+                highlightText: "text-red-600",
+                glowColor: "bg-red-500/25",
+                svg: `
+                    <svg class="w-44 h-40 sm:w-60 sm:h-52 drop-shadow-2xl animate-float-slow" viewBox="0 0 240 180" fill="none">
+                        <rect x="20" y="34" width="200" height="104" rx="14" fill="#0F172A" stroke="#DC2626" stroke-width="4"/>
+                        <rect x="12" y="22" width="10" height="128" rx="3" fill="#94A3B8"/>
+                        <circle cx="72" cy="86" r="32" fill="#1E293B" stroke="#EF4444" stroke-width="3.5"/>
+                        <circle cx="72" cy="86" r="10" fill="#DC2626"/>
+                        <circle cx="164" cy="86" r="32" fill="#1E293B" stroke="#EF4444" stroke-width="3.5"/>
+                        <circle cx="164" cy="86" r="10" fill="#DC2626"/>
+                        <rect x="52" y="138" width="90" height="8" rx="3" fill="#F59E0B"/>
+                        <text x="92" y="52" fill="#F8FAFC" font-size="11" font-weight="800" font-family="Inter, sans-serif">ADMIN RTX</text>
+                    </svg>`
+            },
+            {
+                id: 103,
+                productId: 6,
+                badge: "ROG STRIX G16",
+                bgText: "GAMING",
+                titleStart: "ASUS ROG Strix noutbuk —",
+                titleHighlight: "har yerda kuchli o‘yin!",
+                subtitle: "Intel Core i7-13650HX, RTX 4070 8GB va 165Hz tezkor ekran",
+                price: 19900000,
+                gradient: "from-purple-100 via-violet-50 to-white",
+                accentBg: "bg-violet-600 hover:bg-violet-700",
+                highlightText: "text-violet-600",
+                glowColor: "bg-violet-500/25",
+                svg: `
+                    <svg class="w-44 h-40 sm:w-60 sm:h-52 drop-shadow-2xl animate-float-slow" viewBox="0 0 240 180" fill="none">
+                        <rect x="36" y="24" width="168" height="106" rx="10" fill="#0F172A" stroke="#7C3AED" stroke-width="3.5"/>
+                        <rect x="46" y="34" width="148" height="86" rx="6" fill="#1E1B4B"/>
+                        <polygon points="120,48 152,96 88,96" fill="#EC4899" fill-opacity="0.85"/>
+                        <polygon points="120,58 142,92 98,92" fill="#8B5CF6"/>
+                        <path d="M18 130H222L210 148H30L18 130Z" fill="#1E293B"/>
+                        <rect x="96" y="135" width="48" height="5" rx="2.5" fill="#EC4899"/>
+                    </svg>`
+            },
+            {
+                id: 104,
+                productId: 5,
+                badge: "OLED 240HZ",
+                bgText: "ESPORTS",
+                titleStart: "ROG Swift OLED 27\" —",
+                titleHighlight: "0.03ms kibersport tezligi!",
+                subtitle: "QHD 240Hz OLED matritsa va cheksiz ranglar kontrasti",
+                price: 11200000,
+                gradient: "from-pink-100 via-rose-50 to-white",
+                accentBg: "bg-rose-600 hover:bg-rose-700",
+                highlightText: "text-rose-600",
+                glowColor: "bg-rose-500/25",
+                svg: `
+                    <svg class="w-44 h-40 sm:w-60 sm:h-52 drop-shadow-2xl animate-float-slow" viewBox="0 0 240 180" fill="none">
+                        <rect x="28" y="20" width="184" height="110" rx="12" fill="#0F172A" stroke="#E11D48" stroke-width="3.5"/>
+                        <rect x="38" y="30" width="164" height="90" rx="6" fill="#1E293B"/>
+                        <path d="M52 98L94 56L128 84L164 46L188 72" stroke="#FF007A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M108 130L100 156H140L132 130" fill="#334155"/>
+                        <path d="M78 156L120 144L162 156" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>
+                    </svg>`
+            },
+            {
+                id: 105,
+                productId: 7,
+                badge: "PRO GEAR",
+                bgText: "60 GRAM",
+                titleStart: "Logitech G Pro X 2 —",
+                titleHighlight: "g‘alaba uchun yengillik!",
+                subtitle: "HERO 2 sensor (32K DPI) va 95 soatlik simsiz quvvat",
+                price: 1890000,
+                gradient: "from-amber-100 via-orange-50 to-white",
+                accentBg: "bg-red-600 hover:bg-red-700",
+                highlightText: "text-red-600",
+                glowColor: "bg-orange-500/20",
+                svg: `
+                    <svg class="w-40 h-40 sm:w-52 sm:h-52 drop-shadow-2xl animate-float-slow" viewBox="0 0 180 180" fill="none">
+                        <rect x="54" y="22" width="72" height="136" rx="36" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/>
+                        <line x1="90" y1="22" x2="90" y2="74" stroke="#CBD5E1" stroke-width="3"/>
+                        <rect x="84" y="42" width="12" height="24" rx="6" fill="#DC2626"/>
+                        <path d="M68 118C78 128 102 128 112 118" stroke="#FF007A" stroke-width="4" stroke-linecap="round"/>
+                    </svg>`
+            }
+        ];
+
+        let currentPromoSlide = 0;
+        let promoAutoTimer = null;
+
+        function renderNewArrivals() {
+            const track = document.getElementById('promo-carousel-track');
+            if (!track) return;
+
+            track.innerHTML = promoNewsSlides.map((slide, idx) => `
+                <div class="promo-slide relative shrink-0 w-[92%] sm:w-[86%] lg:w-[84%] rounded-2xl sm:rounded-3xl bg-gradient-to-r ${slide.gradient} border border-slate-200/90 overflow-hidden shadow-lg shadow-slate-900/5 p-5 sm:p-8 lg:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <!-- Orqa fondagi katta bezak matn va nuqtali naqsh -->
+                    <div class="absolute inset-y-0 left-0 w-28 bg-dot-pattern opacity-70 pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-64 h-64 ${slide.glowColor} rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-slate-900/[0.04] uppercase select-none pointer-events-none whitespace-nowrap">
+                        ${slide.bgText}
+                    </div>
+
+                    <!-- Chap tomon: Animatsiyali mahsulot illyustratsiyasi -->
+                    <div class="relative z-10 w-full md:w-5/12 flex items-center justify-center">
+                        ${slide.svg}
+                    </div>
+
+                    <!-- O'ng tomon: Matn, narx va Xarid qilish tugmasi -->
+                    <div class="relative z-10 w-full md:w-7/12 space-y-3 sm:space-y-4 text-center md:text-left">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-extrabold uppercase tracking-wider ${slide.highlightText} shadow-2xs">
+                            <span class="w-1.5 h-1.5 rounded-full bg-current animate-ping"></span>
+                            ${slide.badge}
+                        </span>
+
+                        <h3 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
+                            ${slide.titleStart} <span class="${slide.highlightText} block sm:inline">${slide.titleHighlight}</span>
+                        </h3>
+
+                        <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto md:mx-0">
+                            ${slide.subtitle}
+                        </p>
+
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4 pt-1 pb-6 sm:pb-2">
+                            <button onclick="addPromoSlideToCart(${idx})"
+                                class="inline-flex items-center gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full ${slide.accentBg} text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-pink-600/25 transition-all active:scale-95 cursor-pointer">
+                                <span class="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px] font-black">✕</span>
+                                <span>Xarid qilish</span>
+                            </button>
+                            <span class="text-sm sm:text-lg font-extrabold text-slate-900 bg-white/80 px-3.5 py-1.5 rounded-full border border-slate-200">
+                                ${formatPrice(slide.price)}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Pastki chapdagi indikator chiziqchalar -->
+                    <div class="absolute bottom-3.5 left-5 sm:left-8 z-20 flex items-center gap-1.5">
+                        ${promoNewsSlides.map((_, dotIdx) => `
+                            <button onclick="goToPromoSlide(${dotIdx})" aria-label="Slayd ${dotIdx + 1}"
+                                class="h-1.5 rounded-full transition-all duration-300 ${dotIdx === currentPromoSlide ? 'w-8 bg-[#FF007A]' : 'w-4 bg-slate-300 hover:bg-slate-400'}">
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- O'ng pastki burchakdagi kvadrat strelka tugmalari -->
+                    <div class="absolute bottom-3 right-4 sm:right-6 z-20 flex items-center gap-1.5">
+                        <button onclick="movePromoSlide(-1)" aria-label="Oldingi yangilik"
+                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#FF007A] hover:bg-[#E0006B] text-white flex items-center justify-center shadow-md transition-all active:scale-90 cursor-pointer">
+                            <i data-lucide="arrow-left" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        </button>
+                        <button onclick="movePromoSlide(1)" aria-label="Keyingi yangilik"
+                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#FF007A] hover:bg-[#E0006B] text-white flex items-center justify-center shadow-md transition-all active:scale-90 cursor-pointer">
+                            <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            updatePromoCarouselPosition();
+            lucide.createIcons();
+        }
+
+        function updatePromoCarouselPosition() {
+            const track = document.getElementById('promo-carousel-track');
+            if (!track) return;
+            const slides = track.querySelectorAll('.promo-slide');
+            if (!slides.length) return;
+
+            const slideWidth = slides[0].offsetWidth;
+            const gap = window.innerWidth >= 640 ? 20 : 12;
+            const peekOffset = currentPromoSlide > 0 ? (window.innerWidth >= 640 ? 48 : 16) : 0;
+            const translateX = -(currentPromoSlide * (slideWidth + gap)) + peekOffset;
+            track.style.transform = `translateX(${translateX}px)`;
+
+            // Indikator chiziqchalarni yangilash
+            slides.forEach((s, idx) => {
+                const dots = s.querySelectorAll('.bottom-3\\.5 button');
+                dots.forEach((d, dIdx) => {
+                    if (dIdx === currentPromoSlide) {
+                        d.className = "h-1.5 rounded-full transition-all duration-300 w-8 bg-[#FF007A]";
+                    } else {
+                        d.className = "h-1.5 rounded-full transition-all duration-300 w-4 bg-slate-300 hover:bg-slate-400";
+                    }
+                });
+            });
+        }
+
+        function movePromoSlide(step) {
+            currentPromoSlide = (currentPromoSlide + step + promoNewsSlides.length) % promoNewsSlides.length;
+            updatePromoCarouselPosition();
+            resetPromoAutoTimer();
+        }
+
+        function goToPromoSlide(index) {
+            currentPromoSlide = index;
+            updatePromoCarouselPosition();
+            resetPromoAutoTimer();
+        }
+
+        function resetPromoAutoTimer() {
+            if (promoAutoTimer) clearInterval(promoAutoTimer);
+            promoAutoTimer = setInterval(() => {
+                currentPromoSlide = (currentPromoSlide + 1) % promoNewsSlides.length;
+                updatePromoCarouselPosition();
+            }, 5000);
+        }
+
+        function addPromoSlideToCart(slideIdx) {
+            const slide = promoNewsSlides[slideIdx];
+            if (!slide) return;
+            const existingProduct = products.find(p => p.id === slide.productId);
+            if (existingProduct) {
+                addToCart(existingProduct.id);
+                return;
+            }
+            const customId = slide.id;
+            const inCart = cart.find(c => c.id === customId);
+            if (inCart) {
+                inCart.quantity += 1;
+            } else {
+                cart.push({
+                    id: customId,
+                    name: `${slide.titleStart} ${slide.titleHighlight}`,
+                    category: "Noutbuklar",
+                    price: slide.price,
+                    image: "",
+                    quantity: 1
+                });
+            }
+            saveState();
+            updateCartUI();
+            renderProducts();
+            showToast(`"${slide.badge}" savatchaga qo'shildi!`);
+        }
+
+        window.addEventListener('resize', updatePromoCarouselPosition);
+
+        // Savatchaga qo'shish
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            saveState();
+            updateCartUI();
+            renderNewArrivals();
+            renderProducts();
+            showToast(`"${product.name}" savatchaga qo'shildi!`);
+        }
+
+        // Hero bannerdagi tayyor PC ni savatga qo'shish
+        function addFeaturedToCart() {
+            const featuredId = 999;
+            const existing = cart.find(item => item.id === featuredId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    id: featuredId,
+                    name: "AdminBeast RTX 4080 PC",
+                    category: "Videokartalar",
+                    price: 28500000,
+                    image: "",
+                    quantity: 1
+                });
+            }
+            saveState();
+            updateCartUI();
+            renderNewArrivals();
+            renderProducts();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(i => i.id !== id);
+            saveState();
+            updateCartUI();
+            renderNewArrivals();
+            renderProducts();
+        }
+
+        function changeQuantity(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            saveState();
+            updateCartUI();
+            renderNewArrivals();
+            renderProducts();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const dockBadge = document.getElementById('dock-cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+            const footer = document.getElementById('cart-footer');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            if (badge) badge.textContent = totalCount;
+            if (dockBadge) {
+                dockBadge.textContent = totalCount;
+                if (totalCount > 0) {
+                    dockBadge.classList.remove('hidden');
+                } else {
+                    dockBadge.classList.add('hidden');
+                }
+            }
+            if (totalEl) totalEl.textContent = formatPrice(totalPrice);
+
+            if (container) {
+                if (cart.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-12 space-y-3">
+                            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                                <i data-lucide="shopping-cart" class="w-7 h-7"></i>
+                            </div>
+                            <p class="text-sm font-bold text-slate-700">Savatchangiz bo'sh</p>
+                            <p class="text-xs text-slate-500">Katalogdan kerakli mahsulotlarni tanlang</p>
+                        </div>
+                    `;
+                    if (footer) footer.classList.add('hidden');
+                } else {
+                    if (footer) footer.classList.remove('hidden');
+                    container.innerHTML = cart.map(item => `
+                        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-1.5 shrink-0">
+                                ${renderProductVisual(item, false)}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-xs font-bold text-slate-900 truncate">${item.name}</h4>
+                                <p class="text-xs font-extrabold text-red-600 mt-0.5">${formatPrice(item.price)}</p>
+                                <div class="flex items-center gap-2 mt-1.5">
+                                    <button onclick="changeQuantity(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-red-600 hover:text-red-600 font-bold text-xs flex items-center justify-center">-</button>
+                                    <span class="text-xs font-extrabold text-slate-900">${item.quantity}</span>
+                                    <button onclick="changeQuantity(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-red-600 text-white hover:bg-red-700 font-bold text-xs flex items-center justify-center">+</button>
+                                </div>
+                            </div>
+                            <button onclick="removeFromCart(${item.id})" class="p-1.5 text-slate-400 hover:text-red-600 transition-colors" title="O'chirish">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            }
+            lucide.createIcons();
+        }
+
+        // Asosiy katalog mahsulotlarini ekranga chiqarish
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countBadge = document.getElementById('product-count-badge');
+            const sortSelect = document.getElementById('sort-select');
+            if (!grid) return;
+
+            let filtered = products.filter(p => {
+                const matchesCat = selectedCategory === "Barchasi" || p.category === selectedCategory;
+                const q = searchQuery.toLowerCase().trim();
+                const matchesSearch = !q ||
+                    p.name.toLowerCase().includes(q) ||
+                    p.category.toLowerCase().includes(q) ||
+                    (p.specs && p.specs.some(s => s.toLowerCase().includes(q)));
+                return matchesCat && matchesSearch;
+            });
+
+            const sortVal = sortSelect ? sortSelect.value : "default";
+            if (sortVal === "price-asc") {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortVal === "price-desc") {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            if (countBadge) countBadge.textContent = `${filtered.length} ta`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const cartItem = cart.find(item => item.id === product.id);
+                const qty = cartItem ? cartItem.quantity : 0;
+
+                return `
+                    <div onclick="openProductModal(${product.id})" class="group bg-white border border-slate-200 hover:border-red-500 rounded-xl sm:rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer">
+                        <div>
+                            <div class="relative h-28 sm:h-36 bg-slate-50 border-b border-slate-100 overflow-hidden flex items-center justify-center p-2.5">
+                                <div class="w-full h-full flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                                    ${renderProductVisual(product, false)}
+                                </div>
+                                ${product.discount ? `
+                                    <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-extrabold tracking-wide">
+                                        ${product.discount}
+                                    </span>
+                                ` : ''}
+                            </div>
+                            <div class="p-2.5 sm:p-3.5 space-y-1">
+                                <p class="text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate">${product.category}</p>
+                                <h3 class="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-red-600 transition-colors line-clamp-2 min-h-[2rem]">
+                                    ${product.name}
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="px-2.5 pb-2.5 sm:px-3.5 sm:pb-3.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
+                            <div class="min-w-0">
+                                ${product.oldPrice ? `<p class="text-[10px] text-slate-400 line-through truncate">${formatPrice(product.oldPrice)}</p>` : ''}
+                                <p class="text-xs sm:text-sm font-extrabold text-red-600 truncate">${formatPrice(product.price)}</p>
+                            </div>
+                            ${qty > 0 ? `
+                                <div onclick="event.stopPropagation()" class="flex items-center gap-1 bg-red-50 border border-red-200 rounded-lg p-0.5 shrink-0">
+                                    <button onclick="changeQuantity(${product.id}, -1)" class="w-5 h-5 sm:w-6 sm:h-6 rounded bg-white text-red-600 hover:bg-red-600 hover:text-white font-bold text-xs flex items-center justify-center transition-colors">-</button>
+                                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-900 px-1">${qty}</span>
+                                    <button onclick="changeQuantity(${product.id}, 1)" class="w-5 h-5 sm:w-6 sm:h-6 rounded bg-red-600 text-white hover:bg-red-700 font-bold text-xs flex items-center justify-center transition-colors">+</button>
+                                </div>
+                            ` : `
+                                <button onclick="event.stopPropagation(); addToCart(${product.id})" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs flex items-center gap-1 shrink-0 transition-all" title="Savatga qo'shish">
+                                    <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Animatsiyali Qor Yog'ish Tizimi (Realistik 6 qirrali kristall qor parchalari)
+        function initSnowfall() {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            // Yuqori aniqlikdagi realistik 6 qirrali qor kristalli sprite yaratish (tez ishlashi uchun offscreen canvasda)
+            function createCrystalSprite(size) {
+                const off = document.createElement('canvas');
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const pad = 8 * dpr;
+                const dim = size * 2 * dpr + pad * 2;
+                off.width = dim;
+                off.height = dim;
+                const c = off.getContext('2d');
+                c.translate(dim / 2, dim / 2);
+                c.scale(dpr, dpr);
+
+                // Yumshoq muz porlashi
+                c.shadowColor = 'rgba(125, 179, 235, 0.55)';
+                c.shadowBlur = 4;
+
+                // 1. Markazdagi kichik olti burchakli kristall halqa
+                c.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    const a = (i * Math.PI) / 3;
+                    const px = Math.cos(a) * (size * 0.14);
+                    const py = Math.sin(a) * (size * 0.14);
+                    i === 0 ? c.moveTo(px, py) : c.lineTo(px, py);
+                }
+                c.closePath();
+                c.strokeStyle = 'rgba(130, 175, 225, 0.9)';
+                c.lineWidth = Math.max(0.9, size * 0.055);
+                c.stroke();
+
+                // 2. Ichki olti burchakli yulduzsimon plastinka
+                c.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    const a = (i * Math.PI) / 3;
+                    const px = Math.cos(a) * (size * 0.36);
+                    const py = Math.sin(a) * (size * 0.36);
+                    i === 0 ? c.moveTo(px, py) : c.lineTo(px, py);
+                }
+                c.closePath();
+                c.fillStyle = 'rgba(225, 242, 255, 0.35)';
+                c.fill();
+                c.strokeStyle = 'rgba(115, 165, 220, 0.92)';
+                c.lineWidth = Math.max(1.1, size * 0.07);
+                c.stroke();
+
+                // 3. 6 ta asosiy kristall shox (dendrit) va yon novdalar
+                for (let i = 0; i < 6; i++) {
+                    c.save();
+                    c.rotate((i * Math.PI) / 3);
+
+                    // Asosiy shox
+                    c.beginPath();
+                    c.moveTo(0, 0);
+                    c.lineTo(size * 0.96, 0);
+                    c.strokeStyle = 'rgba(110, 160, 218, 0.95)';
+                    c.lineWidth = Math.max(1.2, size * 0.08);
+                    c.lineCap = 'round';
+                    c.stroke();
+
+                    // Ichki oq yorug'lik chizig'i (muz refleksi)
+                    c.beginPath();
+                    c.moveTo(size * 0.15, 0);
+                    c.lineTo(size * 0.92, 0);
+                    c.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+                    c.lineWidth = Math.max(0.6, size * 0.032);
+                    c.stroke();
+
+                    // O'rta yon shoxchalar
+                    const b1 = size * 0.56;
+                    const b1Len = size * 0.28;
+                    c.beginPath();
+                    c.moveTo(b1, 0);
+                    c.lineTo(b1 + b1Len * 0.55, -b1Len * 0.82);
+                    c.moveTo(b1, 0);
+                    c.lineTo(b1 + b1Len * 0.55, b1Len * 0.82);
+                    c.strokeStyle = 'rgba(115, 165, 220, 0.92)';
+                    c.lineWidth = Math.max(1, size * 0.065);
+                    c.stroke();
+
+                    // Uchki shoxchalar (rasmdagi kabi kengaytirilgan uchlik)
+                    const b2 = size * 0.76;
+                    const b2Len = size * 0.22;
+                    c.beginPath();
+                    c.moveTo(b2, 0);
+                    c.lineTo(b2 + b2Len * 0.65, -b2Len * 0.75);
+                    c.moveTo(b2, 0);
+                    c.lineTo(b2 + b2Len * 0.65, b2Len * 0.75);
+                    c.strokeStyle = 'rgba(115, 165, 220, 0.92)';
+                    c.lineWidth = Math.max(0.95, size * 0.06);
+                    c.stroke();
+
+                    c.restore();
+                }
+
+                return { canvas: off, drawSize: dim / dpr };
+            }
+
+            // Har xil o'lchamdagi realistik kristall sprite'lar
+            const sprites = [
+                createCrystalSprite(8),
+                createCrystalSprite(12),
+                createCrystalSprite(16),
+                createCrystalSprite(21)
+            ];
+
+            const flakeCount = width < 640 ? 28 : 50;
+            const flakes = Array.from({ length: flakeCount }, () => {
+                const sprite = sprites[Math.floor(Math.random() * sprites.length)];
+                return {
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    sprite,
+                    speedY: Math.random() * 0.95 + 0.45,
+                    drift: Math.random() * 0.5 - 0.25,
+                    angle: Math.random() * Math.PI * 2,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.018,
+                    opacity: Math.random() * 0.35 + 0.6
+                };
+            });
+
+            function drawSnow() {
+                ctx.clearRect(0, 0, width, height);
+                for (let f of flakes) {
+                    f.angle += 0.012;
+                    f.y += f.speedY;
+                    f.x += Math.sin(f.angle) * 0.45 + f.drift;
+                    f.rotation += f.rotSpeed;
+
+                    if (f.y > height + 25) {
+                        f.y = -25;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 25) f.x = -25;
+                    if (f.x < -25) f.x = width + 25;
+
+                    ctx.save();
+                    ctx.globalAlpha = f.opacity;
+                    ctx.translate(f.x, f.y);
+                    ctx.rotate(f.rotation);
+                    const s = f.sprite.drawSize;
+                    ctx.drawImage(f.sprite.canvas, -s / 2, -s / 2, s, s);
+                    ctx.restore();
+                }
+                requestAnimationFrame(drawSnow);
+            }
+            drawSnow();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isOpen = !drawer.classList.contains('translate-x-full');
+
+            if (isOpen) {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            } else {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            }
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault();
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            document.getElementById('order-success-details').innerHTML = `
+                Hurmatli <strong>${name}</strong>, ADMIN PC do'konidan jami <strong>${formatPrice(total)}</strong> lik buyurtmangiz qabul qilindi.<br>
+                Manzil: <strong>${address}</strong>.<br>
+                Tez orada <strong>${phone}</strong> raqamiga qo'ng'iroq qilamiz!
+            `;
+
+            cart = [];
+            saveState();
+            updateCartUI();
+            renderNewArrivals();
+            renderProducts();
+            toggleCart();
+            document.getElementById('checkout-form').reset();
+
+            const successModal = document.getElementById('order-success-modal');
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+        }
+
+        function closeSuccessModal() {
+            const successModal = document.getElementById('order-success-modal');
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        }
+
+        // Mahsulot tafsilotlari modali
+        function openProductModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('modal-category').textContent = product.category;
+            document.getElementById('modal-visual-box').innerHTML = renderProductVisual(product, true);
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-price').textContent = formatPrice(product.price);
+            document.getElementById('modal-desc').textContent = product.description || "Yuqori sifatli original kompyuter komponenti.";
+
+            const oldPriceEl = document.getElementById('modal-old-price');
+            if (product.oldPrice) {
+                oldPriceEl.textContent = formatPrice(product.oldPrice);
+                oldPriceEl.classList.remove('hidden');
+            } else {
+                oldPriceEl.classList.add('hidden');
+            }
+
+            document.getElementById('modal-specs').innerHTML = (product.specs || []).map(s => `
+                <li class="flex items-center gap-2">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-red-600 shrink-0"></i>
+                    <span>${s}</span>
+                </li>
+            `).join('');
+
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeProductModal();
+            };
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Yangi mahsulot qo'shish modali
+        function openAddProductModal() {
+            const modal = document.getElementById('add-product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddProductModal() {
+            const modal = document.getElementById('add-product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleAddProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-name').value.trim();
+            const category = document.getElementById('new-category').value;
+            const price = parseInt(document.getElementById('new-price').value, 10);
+            const imageInput = document.getElementById('new-image').value.trim();
+            const specsInput = document.getElementById('new-specs').value.trim();
+            const desc = document.getElementById('new-desc').value.trim();
+
+            const specsArray = specsInput.split(',').map(s => s.trim()).filter(Boolean);
+
+            const newProduct = {
+                id: Date.now(),
+                name: name,
+                category: category,
+                price: price,
+                oldPrice: null,
+                discount: "YANGI",
+                image: imageInput,
+                specs: specsArray.length ? specsArray : ["Original mahsulot", "Rasmiy kafolat"],
+                description: desc || "ADMIN PC do'koniga yangi qo'shilgan kompyuter texnikasi."
+            };
+
+            products.unshift(newProduct);
+            saveState();
+            document.getElementById('add-product-form').reset();
+            closeAddProductModal();
+            resetFilters();
+            renderNewArrivals();
+            showToast(`"${name}" ADMIN PC katalogiga qo'shildi!`);
+        }
+
+        // Toast xabarnoma
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "bg-slate-900 text-white px-3.5 py-2.5 rounded-xl shadow-xl flex items-center gap-2 text-xs font-semibold transform transition-all duration-300 translate-y-2 opacity-0 max-w-xs sm:max-w-sm";
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span>
+                <span class="truncate">${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // Qidiruv tinglovchilari
+        function clearSearch() {
+            handleSearchInput("");
+        }
+
+        function handleSearchInput(val) {
+            searchQuery = val;
+            document.getElementById('search-input').value = val;
+            document.getElementById('mobile-search-input').value = val;
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (val.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderProducts();
+        }
+
+        document.getElementById('search-input').addEventListener('input', (e) => handleSearchInput(e.target.value));
+        document.getElementById('mobile-search-input').addEventListener('input', (e) => handleSearchInput(e.target.value));
+
+        // Pastki suzuvchi navigatsiya paneli (Bottom Dock) funksiyalari
+        function setActiveDock(tab) {
+            document.querySelectorAll('.dock-btn').forEach(btn => {
+                btn.classList.remove('bg-red-50', 'text-red-600');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`dock-${tab}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600');
+                activeBtn.classList.add('bg-red-50', 'text-red-600');
+            }
+        }
+
+        function focusSearchInput() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                const mobileInput = document.getElementById('mobile-search-input');
+                const desktopInput = document.getElementById('search-input');
+                if (window.innerWidth < 768 && mobileInput) {
+                    mobileInput.focus();
+                } else if (desktopInput) {
+                    desktopInput.focus();
+                }
+            }, 250);
+        }
+
+        // Yordam kerakmi? vidjeti funksiyalari
+        function toggleSupportPopover() {
+            const popover = document.getElementById('support-popover');
+            if (popover) {
+                popover.classList.toggle('hidden');
+            }
+        }
+
+        function toggleFaqItem(idx) {
+            const ans = document.getElementById(`faq-ans-${idx}`);
+            const icon = document.getElementById(`faq-icon-${idx}`);
+            if (!ans || !icon) return;
+            const isHidden = ans.classList.contains('hidden');
+            ans.classList.toggle('hidden');
+            icon.textContent = isHidden ? '−' : '+';
+        }
+
+        document.addEventListener('click', (e) => {
+            const supportWrap = document.getElementById('support-widget-wrapper');
+            const popover = document.getElementById('support-popover');
+            if (supportWrap && popover && !popover.classList.contains('hidden') && !supportWrap.contains(e.target)) {
+                popover.classList.add('hidden');
+            }
+        });
+
+        // Profil modali
+        function openProfileModal() {
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const countEl = document.getElementById('profile-cart-count');
+            if (countEl) countEl.textContent = `${totalCount} ta`;
+            const modal = document.getElementById('profile-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                lucide.createIcons();
+            }
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profile-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Sahifa yuklanganda ishga tushirish
+        window.addEventListener('DOMContentLoaded', () => {
+            initSnowfall();
+            renderCategories();
+            renderNewArrivals();
+            resetPromoAutoTimer();
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
