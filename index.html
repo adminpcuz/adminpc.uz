@@ -11,20 +11,20 @@
 body{background:#f5f6f8;color:var(--ink);font:14px/1.45 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{width:min(92%,1280px);margin:auto}
 button,select{cursor:pointer}button,a{transition:color .18s,background .18s,transform .18s}button:active{transform:scale(.97)}:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.linebar .wrap,.linebar .wrap>*,.toolbar,.brand,.finder,.tools,.catline .wrap,.catline button,.shelf,#modes,#modes button,.sort,.rankhead,.allreviews,.cta,.switcher,#dots,.money,.stars,.cardline,.cost,.compbtn{display:flex;align-items:center}
+.linebar .wrap,.linebar .wrap>*,.toolbar,.brand,.finder,.tools,.shelf,#modes,#modes button,.sort,.rankhead,.allreviews,.cta,.switcher,#dots,.money,.stars,.cardline,.cost,.compbtn{display:flex;align-items:center}
 .linebar .wrap{gap:26px;height:36px;font-size:12px;color:#555b67;font-weight:500}
 .linebar .wrap>*{gap:6px}.linebar span{margin-right:auto}.linebar svg{width:14px}.linebar a[href^=tel]{font-weight:700;color:var(--ink)}
 select{background:transparent}.linebar select{font-weight:650}
-header,.catline{background:white;border-bottom:1px solid var(--line)}header{position:sticky;top:0;z-index:45}
+header{background:white;border-bottom:1px solid var(--line)}header{position:sticky;top:0;z-index:45}
 .toolbar{height:82px;gap:20px}.brand{gap:5px;margin-right:12px;font-size:25px;letter-spacing:-1.4px;white-space:nowrap}
-.brand b{font-weight:950}.brand svg{width:42px;margin-left:-4px}.brand svg,.brand span,.tools button:hover,.catline button:hover,.linebar button:hover,.linebar a:hover,.compbtn.active,.heart.active,.heart:hover,.compbtn:hover,.rankhead>svg,.rankrow:hover strong,.catline button.active{color:var(--red)}
-#catalog-menu-btn,.cta,.buy{background:var(--red);color:white;border-radius:11px;box-shadow:none}
-#catalog-menu-btn{height:46px;font-size:14px;padding:0 19px;gap:9px}#catalog-menu-btn>svg:first-child{width:19px;height:19px}#catalog-chevron{display:none}
-#catalog-menu-btn:hover,.cta:hover,.buy:hover{background:#cb1027}
+.brand b{font-weight:950}.brand svg{width:42px;margin-left:-4px}.brand svg,.brand span,.tools button:hover,.linebar button:hover,.linebar a:hover,.compbtn.active,.heart.active,.heart:hover,.compbtn:hover,.rankhead>svg,.rankrow:hover strong{color:var(--red)}
+.cta,.buy{background:var(--red);color:white;border-radius:11px;box-shadow:none}
+
+.cta:hover,.buy:hover{background:#cb1027}
 .finder{flex:1;min-width:0;gap:12px;padding:0 15px;height:46px;border-radius:11px;border:1px solid var(--line);background:#f6f7f9;color:#838895}
 .finder input{background:none;width:100%;min-width:0;color:var(--ink);outline:0}.finder:focus-within{border-color:var(--red)}.finder svg{width:21px;flex:none}.finder kbd{border:1px solid #dadde4;border-radius:5px;background:white;padding:1px 7px;font:12px Inter}
 .tools{gap:24px;margin-left:8px}.tools button{display:grid;justify-items:center;position:relative;font-size:11px;font-weight:600;gap:4px}.tools svg{stroke-width:1.8;width:23px;height:23px}.tools small{position:absolute;top:-6px;left:calc(50% + 6px);background:var(--red);color:white;font-size:10px;min-width:17px;line-height:17px;border-radius:12px}.tools small:empty{display:none}
-.catline .wrap{justify-content:space-between;gap:28px;overflow:auto;scrollbar-width:none}.catline button{font-size:13px;font-weight:600;gap:9px;white-space:nowrap;height:51px}.catline svg{width:19px;stroke-width:1.7}.catline button:last-child{color:var(--red)}
+
 main.wrap{padding:24px 0 40px;display:grid;gap:32px;grid-template-columns:100%}
 .feature{display:grid;grid-template-columns:minmax(0,2.14fr) minmax(323px,1fr);gap:20px}
 #hero,#leaders,.item{border-radius:20px;overflow:hidden;position:relative}
@@ -73,7 +73,7 @@ body:has([id$="-modal"].flex,dialog[open],#cart-overlay:not(.hidden)){overflow:h
 @media(min-width:761px){nav[aria-label]{display:none}}
 @media(max-width:1100px){.wrap{width:94%}.tools{gap:15px}.toolbar{gap:12px}.feature{gap:14px}.brand{font-size:22px;margin-right:0}#leaders{padding:0 15px}.rankrow{gap:7px}.shelf h2{font-size:22px}#modes button,.sort{padding:0 10px;font-size:12px}.item{padding:13px}#products-grid{gap:12px}.cost{font-size:15px}}
 @media(max-width:960px){#products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tools span,.linebar button{display:none!important}.tools{gap:18px}.feature{grid-template-columns:100%}#hero{min-height:365px}#leaders{height:auto;padding:12px 16px}.rankhead{height:auto;border:0}.allreviews{position:absolute;top:13px;right:16px;height:26px}.rankhead button{margin:0}#ranking{display:flex;gap:14px}.rankrow{min-width:48%;padding-top:12px;border:0}.sort{margin-left:auto}#modes{order:3;width:100%;overflow:auto;scrollbar-width:none}.copy h1{font-size:42px}}
-@media(max-width:760px){:root{scroll-padding-top:76px}.linebar .wrap{height:31px;font-size:11px;gap:14px}.linebar a[href^="#"],.linebar span,.tools button:not(:first-child),.finder kbd{display:none!important}.linebar label{margin-left:auto}.toolbar{height:64px;gap:10px}.brand{font-size:18px;gap:1px}.brand svg{width:32px}#catalog-menu-btn{padding:0 10px;height:39px}#catalog-menu-btn span{display:none}.tools{margin:0 4px}.finder{height:39px;font-size:12px;padding:0 10px;gap:6px}.finder svg{width:16px}.catline button{font-size:12px;height:43px;gap:6px}.catline .wrap{gap:20px}main.wrap{padding:14px 0 20px;gap:22px}.feature{gap:12px}#products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rankrow{min-width:275px}#ranking{scroll-snap-type:x mandatory}.rankrow{scroll-snap-align:start}.rankhead h2{font-size:18px}#hero{min-height:318px}.copy h1{font-size:32px}.copy{top:9%}#support-widget-wrapper{bottom:87px}#support-fab-btn{width:40px;height:40px}.shelf{gap:7px;margin-bottom:11px}.shelf h2{font-size:19px}#product-count-badge{display:none}.sort{font-size:11px;padding:0 6px;height:32px}.sort svg{display:none}#modes button{height:34px}#modes{gap:2px}.item{padding:11px;border-radius:15px}.item h3{font-size:14px}.item p{font-size:11px;margin-bottom:12px}.cost{font-size:13px;flex-wrap:wrap}.cost small{font-size:10px}.buy{height:33px;width:34px}.cardline{inset:9px 8px auto}.cardtools{gap:4px}.heart,.compbtn{width:28px;height:28px}.cardtools svg{width:16px}.stamp{font-size:10px;padding:3px 7px}.photo,.photo img{height:110px;max-height:110px}.photo{margin:26px 10% 10px}.meta{font-size:10px;flex-wrap:wrap}.meta .stars{font-size:10px}.meta .stars span{display:none}footer{padding-bottom:98px!important}}
+@media(max-width:760px){:root{scroll-padding-top:76px}.linebar .wrap{height:31px;font-size:11px;gap:14px}.linebar a[href^="#"],.linebar span,.tools button:not(:first-child),.finder kbd{display:none!important}.linebar label{margin-left:auto}.toolbar{height:64px;gap:10px}.brand{font-size:18px;gap:1px}.brand svg{width:32px}.tools{margin:0 4px}.finder{height:39px;font-size:12px;padding:0 10px;gap:6px}.finder svg{width:16px}main.wrap{padding:14px 0 20px;gap:22px}.feature{gap:12px}#products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rankrow{min-width:275px}#ranking{scroll-snap-type:x mandatory}.rankrow{scroll-snap-align:start}.rankhead h2{font-size:18px}#hero{min-height:318px}.copy h1{font-size:32px}.copy{top:9%}#support-widget-wrapper{bottom:87px}#support-fab-btn{width:40px;height:40px}.shelf{gap:7px;margin-bottom:11px}.shelf h2{font-size:19px}#product-count-badge{display:none}.sort{font-size:11px;padding:0 6px;height:32px}.sort svg{display:none}#modes button{height:34px}#modes{gap:2px}.item{padding:11px;border-radius:15px}.item h3{font-size:14px}.item p{font-size:11px;margin-bottom:12px}.cost{font-size:13px;flex-wrap:wrap}.cost small{font-size:10px}.buy{height:33px;width:34px}.cardline{inset:9px 8px auto}.cardtools{gap:4px}.heart,.compbtn{width:28px;height:28px}.cardtools svg{width:16px}.stamp{font-size:10px;padding:3px 7px}.photo,.photo img{height:110px;max-height:110px}.photo{margin:26px 10% 10px}.meta{font-size:10px;flex-wrap:wrap}.meta .stars{font-size:10px}.meta .stars span{display:none}footer{padding-bottom:98px!important}}
 @media(max-width:540px){#hero{min-height:252px}.copy h1{font-size:6.1cqw;margin:12px 0 8px}.eyeline{font-size:8px;letter-spacing:1px;padding:3px 7px}.copy p{font-size:10px;max-width:43cqw}.money{margin-top:10px;display:block;font-size:19px}.money small{display:block;font-size:10px}.copy .cta{font-size:11px;height:34px;margin-top:9px;padding:0 12px}.switcher{gap:5px;bottom:5%}#monitor{width:53%;right:2%;top:49%}#dots{bottom:3%}#leaders{padding:12px 14px}#ranking{display:grid;grid-auto-rows:84px;max-height:168px;gap:0;scroll-snap-type:y mandatory}.rankrow{padding:6px 0;min-width:0;border-top:1px solid var(--line);gap:10px}.thumb,.thumb img{height:62px}.rankhead{padding-bottom:10px}.rankrow strong{font-size:12px}.rankrow em{font-size:12px;margin-top:2px}.rankrow .stars{font-size:11px;margin-top:1px}.allreviews{font-size:11px}.finder input{font-size:12px}.cost .buy{width:100%;height:32px;margin-top:4px}.cost{align-items:end}.cost .buy:after{content:attr(title);font-size:11px;font-weight:600}.buy{display:flex;align-items:center;justify-content:center;gap:6px}.buy svg{width:16px}.item p{display:none}.meta{margin-bottom:0}.brand{font-size:16px}.toolbar{gap:7px}.finder{padding:0 6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 #cart-drawer[inert]{box-shadow:none}
@@ -99,10 +99,9 @@ nav .dock-btn{border-radius:12px}
 #modes button{padding:0 2.3vw;font-size:11px;gap:4px}#modes svg{width:14px}
 #catalog-section .shelf{justify-content:space-between}#modes{justify-content:space-between}#modes button:last-child{padding-right:6px}
 .rankrow{grid-template-columns:22px 21% 1fr;gap:8px}
-#catalog-dropdown{top:calc(64px + 3px);position:absolute;left:auto;right:-138px;width:min(90vw,310px)}
-#catalog-dropdown-wrapper{position:static}header #catalog-dropdown{top:52px;right:5%}
+
 }
-@media(max-width:360px){#modes svg{display:none}.shelf h2{font-size:16px}.sort{font-size:10px}.brand{font-size:14px}.brand svg{width:26px}.linebar .wrap{gap:8px}#catalog-menu-btn{padding:0 7px}.rankrow strong{font-size:11px}}
+@media(max-width:360px){#modes svg{display:none}.shelf h2{font-size:16px}.sort{font-size:10px}.brand{font-size:14px}.brand svg{width:26px}.linebar .wrap{gap:8px}.rankrow strong{font-size:11px}}
 .dock-btn svg{width:19px;height:19px}
 .dock-btn>span:last-child{margin-top:3px}
 #more-ranks{font-size:11px;font-weight:650;color:var(--red);margin-left:10px}
@@ -119,8 +118,7 @@ nav .dock-btn{border-radius:12px}
 #snow-switch[aria-checked=true] em{background:#287ada}
 #snow-switch[aria-checked=true] em:before{transform:translateX(12px)}
 .linebar button#snow-switch[aria-checked=true]{color:#1761ad}
-#quick-cats button.active{box-shadow:inset 0 -2px var(--red)}
-#quick-cats button.active svg{color:var(--red)}
+
 #catalog-section{scroll-margin-top:0}
 #catalog-title{display:flex;align-items:center;gap:10px}
 #catalog-title:before{content:"";background:var(--red);width:5px;height:1em;border-radius:4px}
@@ -139,12 +137,7 @@ nav .dock-btn{border-radius:12px}
 .linebar .wrap{gap:10px;height:36px;justify-content:space-between}
 .linebar button.mobilehelp{font-size:0;gap:0;margin:0}.linebar .mobilehelp svg{width:17px}
 .linebar button#snow-switch{margin-left:auto;margin-right:5px}
-.catline{padding:12px 0 4px;background:transparent;border:0}
-#quick-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;overflow:visible}
-#quick-cats button{background:white;border:1px solid var(--line);box-shadow:0 1px 3px #10172003;flex-direction:column;height:64px;border-radius:12px;font-size:clamp(10px,2.85vw,13px);justify-content:center;gap:5px;letter-spacing:-.02em}
-#quick-cats button svg{width:22px;height:22px;color:var(--red);stroke-width:1.75}
-#quick-cats button.active{border-color:#f04558;background:#fff4f5}
-#quick-cats button:last-child{display:none}
+
 #catalog-title{gap:7px}
 .cost .buy,.cost .counter{height:36px}
 .cost .buy:after{font-size:12px}
@@ -152,35 +145,17 @@ nav .dock-btn{border-radius:12px}
 .counter button{min-width:34px}
 #catalog-section{scroll-margin-top:0}
 }
-@media(max-width:370px){.linebar .wrap{gap:6px}.linebar button#snow-switch{gap:4px;font-size:11px;margin-right:1px}.linebar label svg{display:none}#quick-cats button{font-size:9.5px}}
+@media(max-width:370px){.linebar .wrap{gap:6px}.linebar button#snow-switch{gap:4px;font-size:11px;margin-right:1px}.linebar label svg{display:none}}
 .linebar #snow-switch span{display:inline!important}
 @media(max-width:760px) and (max-height:740px){
- #quick-cats button{height:52px;gap:2px}
- .catline{padding-top:7px}
+ 
+ 
  main.wrap{padding-top:8px}
  .photo,.photo img{height:87px;max-height:87px}
  .item h3{font-size:13px}
 }
 @media(max-width:340px){.linebar #snow-switch span{display:none!important}}
-.catline{background:transparent;border:0;padding:19px 0 0}
-#quick-cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(135px,1.12fr);gap:12px;overflow:visible}
-#quick-cats button{height:109px;position:relative;isolation:isolate;border:1px solid #16192007;border-radius:16px;background:linear-gradient(150deg,#ffffff99,transparent),var(--tone,#eef0f3);overflow:hidden;flex-direction:column;justify-content:center;font-size:13px;letter-spacing:-.025em;gap:9px;font-weight:670;min-width:0;white-space:normal;line-height:1.16}
-#quick-cats button:nth-child(1){--tone:#dce8ff}
-#quick-cats button:nth-child(2){--tone:#e3e5ec}
-#quick-cats button:nth-child(3){--tone:#dbf2ed}
-#quick-cats button:nth-child(4){--tone:#e8e1fe}
-#quick-cats button:nth-child(5){--tone:#ffe1e7}
-#quick-cats button:nth-child(6){--tone:#f8e9da}
-#quick-cats button.active{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
-#quick-cats img{height:56px;width:80%;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 4px 4px #16151f19);transition:transform .25s}
-#quick-cats button:hover img{transform:translateY(-2px) scale(1.08)}
-#quick-cats .find-fit{background:radial-gradient(ellipse at 100% 0,#bd2436,transparent 70%),linear-gradient(115deg,#14141e 35%,#361021);color:white;text-align:left;align-items:flex-start;justify-content:space-between;padding:14px 16px;font-size:16px;line-height:1.18}
-#quick-cats .find-fit:after{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(125deg,transparent 0 12px,#ff909322 13px,transparent 14px 20px);mask-image:linear-gradient(90deg,transparent,#000)}
-#quick-cats .find-fit svg{color:white;width:20px;height:20px;flex:none}
-#quick-cats .find-fit svg:first-child{color:#ff8792}
-#quick-cats .find-fit svg:last-child{position:absolute;top:15px;right:14px;transition:transform .18s}
-#quick-cats .find-fit:hover svg:last-child{transform:translate(2px,-2px)}
-#quick-cats .find-fit span{max-width:137px}
+
 #recent-button,#modal-fav,.erase,#budget-chip,#budget-chip button,.fit-tally,.fit-pics,.budgetfield,.quick-prices{display:flex;align-items:center;gap:8px}
 #recent-button,#modal-fav{justify-content:center;width:38px;height:38px;border-radius:10px;background:white;border:1px solid var(--line);color:#484e5d;flex:none}
 #recent-button[hidden],#budget-chip[hidden],#saved-total[hidden],#related[hidden]{display:none}
@@ -219,15 +194,10 @@ nav .dock-btn{border-radius:12px}
 .item:hover .buy{box-shadow:0 4px 14px #ec223525}
 #recent-button{position:relative}
 #recent-button:after{content:"";position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--red)}
-@media(max-width:1160px){#quick-cats{gap:8px}#quick-cats button{font-size:12px}#quick-cats .find-fit{font-size:14px}#product-count-badge{display:none}}
-@media(min-width:761px) and (max-width:980px){#quick-cats button{font-size:10px;height:94px}#quick-cats img{height:44px}#quick-cats{grid-template-columns:repeat(6,minmax(0,1fr)) 112px}#quick-cats .find-fit{padding:12px;font-size:13px}}
+@media(max-width:1160px){#product-count-badge{display:none}}
+
 @media(max-width:760px){
-.catline{padding:11px 0 3px}#quick-cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#quick-cats button{border-radius:12px;height:75px;font-size:clamp(10px,2.85vw,13px);gap:6px}
-#quick-cats img{height:39px}
-#quick-cats .find-fit{grid-column:1/-1;flex-direction:row;height:43px;font-size:13px;align-items:center;justify-content:flex-start;gap:10px;padding:0 14px}
-#quick-cats .find-fit svg:last-child{position:static;margin-left:auto}
-#quick-cats .find-fit span{max-width:none}
+
 #recent-button{width:32px;height:32px}
 #picker,#history-panel{padding:19px}
 .quick-prices button{font-size:11px}
@@ -236,13 +206,13 @@ nav .dock-btn{border-radius:12px}
 #catalog-title{max-width:54%}
 #catalog-title:before{flex:none}
 }
-@media(max-width:760px) and (max-height:770px){#quick-cats button{height:60px;font-size:10px;gap:3px}#quick-cats img{height:31px}#quick-cats .find-fit{height:35px}.catline{padding:7px 0 0}.photo,.photo img{height:84px;max-height:84px}.item h3{font-size:12px;margin:4px 0}.item .photo{margin-bottom:5px}.shelf{margin-bottom:7px}}
-@media(max-width:370px){#quick-cats button{font-size:9.5px}#quick-cats .find-fit{font-size:12px}.sort{max-width:106px}.sort select{min-width:0}.fit-pics>div{width:29px;height:29px}}
-#quick-cats button.find-fit:last-child{display:flex}
+@media(max-width:760px) and (max-height:770px){.photo,.photo img{height:84px;max-height:84px}.item h3{font-size:12px;margin:4px 0}.item .photo{margin-bottom:5px}.shelf{margin-bottom:7px}}
+@media(max-width:370px){.sort{max-width:106px}.sort select{min-width:0}.fit-pics>div{width:29px;height:29px}}
+
 @media(min-width:1250px){#recent-button{width:auto;padding:0 12px;font-size:12px;font-weight:600}#recent-button:before{content:attr(title);order:2}}
-@media(max-width:760px){#quick-cats button.find-fit:last-child{flex-direction:row;align-items:center;justify-content:flex-start}}
+
 @media(max-width:1100px){#modes{order:3;overflow:auto;width:100%;scrollbar-width:none}.sort{margin-left:auto}}
-@media(max-width:360px) and (max-height:740px){#quick-cats button{height:56px}#quick-cats .find-fit{height:33px}.photo,.photo img{height:76px;max-height:76px}.item{padding:9px}.cost{gap:5px}.cost .buy,.cost .counter{height:34px}}
+@media(max-width:360px) and (max-height:740px){.photo,.photo img{height:76px;max-height:76px}.item{padding:9px}.cost{gap:5px}.cost .buy,.cost .counter{height:34px}}
 #presets button.selected{background:var(--ink);color:white}
 @media(prefers-reduced-motion:no-preference){
  @keyframes liftIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -892,52 +862,366 @@ body:has(#cart-drawer:not([inert])) #toast-container{display:none}
  .ship-choice{gap:5px}.ship-choice small{font-size:10.8px}.ship-choice b{font-size:12px}
  .ship-choice svg{display:none}
 }
+</style>
+<style>
+/* Compact storefront */
+:root{--surface:#fff;--deep:#10121a;--accent:#e81d36;--edge:#e3e6eb;--shop-height:76px;scroll-padding-top:calc(var(--shop-height) + 10px)}
+body{background:var(--surface)}
+#shop-head{background:#0e1018;color:white;border:0;box-shadow:0 1px #ffffff15;position:sticky;inset-block-start:0;z-index:45}
+#shop-head .toolbar{height:var(--shop-height);gap:clamp(14px,2.4vw,34px)}
+#shop-head .brand{flex:none;font-size:25px;line-height:1;letter-spacing:-.055em;gap:6px;margin:0;color:#fff}
+#shop-head .brand svg{height:39px;width:39px;margin-left:-3px;color:#ff324b}
+#shop-head .brand b{font-weight:910;transform:skew(-7deg)}
+#shop-head .brand span{color:#ff324b;margin-left:2px}
+#shop-head .finder{height:43px;max-width:540px;border-radius:24px;background:#1d202b;border:1px solid #303440;color:#c1c4cd;margin-inline:auto}
+#shop-head .finder kbd{background:#2c303c;border-color:#424655;color:#e0e1e6}
+#shop-head .finder input{color:white}
+#shop-head .finder input::placeholder{color:#b3b6c2}
+#shop-head .finder:focus-within{border-color:#ff4e62}
+#shop-head .tools{margin:0;padding:0;gap:clamp(16px,2.1vw,32px);flex:none}
+#shop-head .tools svg{width:21px;height:21px;stroke-width:1.8}
+#shop-head .tools button{font-size:11px;font-weight:540}
+#shop-head .tools button:hover{color:#ff6674}
+.head-actions,.head-round{display:flex;align-items:center;justify-content:center}
+.head-actions{gap:9px;flex:none}
+.head-round{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff26;background:#ffffff09}
+.head-round svg{width:19px;height:19px;stroke-width:1.9}
+#menu-open svg{width:22px;height:22px}
+.head-round:hover,.head-round[aria-expanded=true]{background:#ffffff1c}
+#shop-head :focus-visible,#hero :focus-visible{outline-color:white}
+#shop-menu{position:fixed;inset:0 0 0 auto;margin:0;width:min(92vw,414px);max-width:100%;max-height:none;height:100%;height:100dvh;overflow:auto;overscroll-behavior:contain;padding:0;background:white;border:0;border-radius:22px 0 0 22px;box-shadow:-12px 0 70px #02051222}
+#shop-menu::backdrop{background:rgba(9,12,21,.47);backdrop-filter:blur(3px)}
+#shop-menu svg{flex:none;width:19px;height:19px;stroke-width:1.9}
+.menu-top,.menu-lang,.menu-close,.shortcuts button,.menu-picker,.menu-more>*,.menu-contact>*,#category-tabs button,.menu-title{display:flex;align-items:center;gap:10px}
+.menu-top{padding:14px 18px;position:sticky;top:0;background:white;z-index:2;border-bottom:1px solid var(--edge)}
+#menu-heading{font-weight:820;font-size:22px;letter-spacing:-.04em;margin-right:auto}
+.menu-close,.menu-lang{height:38px;border:1px solid var(--edge);border-radius:20px;justify-content:center}
+.menu-close{width:38px;background:#f5f6f8}
+.menu-lang{gap:5px;padding-left:11px;padding-right:7px}
+.menu-lang select{font-weight:690;font-size:13px;height:100%}
+#shop-menu .menu-lang svg{width:16px}
+.menu-inside{padding:16px 18px max(28px,env(safe-area-inset-bottom))}
+.shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.shortcuts button,.menu-picker{justify-content:flex-start;text-align:left;line-height:1.25;min-height:47px;border-radius:13px;padding:9px 11px;font-size:13px;font-weight:640;background:#f5f6f8;overflow-wrap:anywhere;gap:8px}
+#menu-comparisons:not(:empty){font-size:11px;color:var(--accent);margin-left:auto}
+.menu-picker{width:100%;background:#fff0f2;color:#c5112a;margin:9px 0 18px}
+.menu-picker svg:last-child{margin-left:auto}
+.menu-title{margin-top:15px;gap:8px}
+.menu-title h3{font-size:17px;font-weight:760;letter-spacing:-.03em}
+.menu-title>span{font-size:11px;font-weight:700;color:#818695}
+#shop-menu #category-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;overflow:visible;gap:2px 5px;margin:10px 0 15px}
+#category-tabs button,.menu-more>*,.menu-contact>*{min-width:0;padding:11px 8px;line-height:1.25;min-height:44px;color:#303642;letter-spacing:-.015em;border-radius:10px;text-align:left;gap:8px;font-size:13px;font-weight:580}
+#category-tabs button span{min-width:0;overflow-wrap:anywhere}
+#shop-menu #category-tabs svg{width:17px;height:17px}
+#category-tabs button[aria-pressed=true]{color:#c7122a;background:#ffedef;font-weight:720}
+#category-tabs button svg:last-child{display:none}
+#category-tabs button:first-child{grid-column:1/-1}
+#category-tabs button:first-child[aria-pressed=true] svg:last-child{display:block;margin-left:auto}
+.menu-more,.menu-contact{border-top:1px solid var(--edge);padding-block:8px}
+.menu-more>*{width:100%;font-size:14px;gap:12px}
+#shop-menu [hidden],#shop-filters[hidden],#shop-search[hidden],#new-arrivals-section[hidden]{display:none!important}
+#snow-switch em{margin-left:auto}
+.menu-contact p{margin:0;font-weight:460}
+.menu-contact a{font-weight:740}
+.menu-contact svg{color:var(--accent)}
+@media(hover:hover){.shortcuts button:hover,.menu-more>*:hover,#category-tabs button:hover,.menu-close:hover{background:#f1f3f6;color:var(--accent)}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes openShopDrawer{from{transform:translateX(45px);opacity:.4}to{transform:translateX(0);opacity:1}}
+ #shop-menu[open]{animation:openShopDrawer .18s ease-out}
+}
+@media(max-width:760px){
+ :root{--shop-height:62px}
+ #shop-head .toolbar{justify-content:space-between}
+ #shop-head .finder,#shop-head .tools{display:none}
+ #shop-head .brand{font-size:21px;gap:4px}
+ #shop-head .brand svg{width:34px;height:34px}
+ .head-round{width:39px;height:39px}
+ .head-actions{gap:8px}
+ #support-widget-wrapper{top:calc(var(--shop-height) + 6px)}
+}
+@media(max-width:389px){
+ .menu-inside,.menu-top{padding-inline:12px}
+ #category-tabs button,.shortcuts button,.menu-picker{padding-inline:7px;font-size:12px;gap:6px}
+}
+@media(max-width:339px){#shop-menu #category-tabs{grid-template-columns:1fr}}
+
+/* Showcase */
+main.wrap{padding-top:20px;gap:0;min-width:0}
+main.wrap>section:not(#new-arrivals-section):not(#catalog-section),main.wrap>#leaders{margin-top:30px}
+main.wrap>section{min-width:0}
+#new-arrivals-section{position:relative;min-width:0}
+#hero{height:clamp(270px,29.4vw,376px);min-height:0;border-radius:22px;container-type:inline-size;touch-action:pan-y pinch-zoom;background:#100e16}
+#hero #scene{overflow:hidden;background:radial-gradient(ellipse 46% 120% at 81% 73%,#f12842 0,#ae0b22 39%,#490920 69%,transparent 100%),linear-gradient(108deg,#090b14 9%,#211020 53%,#8a0d20)}
+#hero #scene:before{inset:-20% -10%;opacity:.85;background:linear-gradient(146deg,transparent 47%,#ffa2ad1f 47.1%,transparent 47.5% 50%,#fc285749 50.1%,transparent 53% 60%,#ff37497a 60.2%,transparent 61%),linear-gradient(135deg,transparent 48%,#fd263b61 48.2%,transparent 50% 74%,#ff5a6788 74.2%,transparent 75% 77%,#ff9ca632 77.1%,transparent 78%);transform:scaleY(.88)}
+#hero #scene:after{background:radial-gradient(ellipse 25% 7% at 75% 78%,#ffacac88,transparent),linear-gradient(0deg,#080913df,transparent 33%);z-index:0}
+#hero #scene[data-promo="1"]{background:radial-gradient(ellipse at 78% 38%,#ee5014,#90200c 29%,#1d101a 57%,#090b14 94%)}
+#hero #scene[data-promo="1"]:after{background:linear-gradient(0deg,#0b0915df,transparent 36%)}
+#hero .copy{position:absolute;z-index:2;inset:0 auto 0 6.25%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;width:42%;padding:0 0 clamp(15px,2cqw,26px);pointer-events:none}
+#hero .copy button{pointer-events:auto}
+.speed-mark{display:inline-block;width:.82em;height:.86em;transform:skew(-20deg);background:linear-gradient(to right,currentColor 0 23%,transparent 23% 38%,currentColor 38% 61%,transparent 61% 76%,currentColor 76%);flex:none}
+#hero .eyeline{display:flex;align-items:center;gap:.7em;color:#ff7b88;border:0;padding:3px 0;border-radius:0;background:transparent;font-size:clamp(11px,1.23cqw,15px);font-weight:810;line-height:1;letter-spacing:.13em;text-transform:uppercase}
+#hero .eyeline .speed-mark{width:1.25em}
+#hero .copy h1{display:flex;flex-direction:column;align-items:flex-start;margin:clamp(9px,1.1cqw,14px) 0 0;line-height:.99;color:white;text-transform:uppercase;letter-spacing:-.057em;font-weight:920;font-size:clamp(39px,5.5cqw,72px);transform:skew(-6deg) scaleX(.88);transform-origin:left;white-space:nowrap}
+#hero .copy h1 span:last-child{color:#ff5064}
+#hero #scene[data-promo="1"] .eyeline,#hero #scene[data-promo="1"] h1 span:last-child{color:#ff945f}
+#hero .copy p{margin:clamp(8px,1cqw,14px) 0 0;max-width:none;color:#e1dce1;font-size:clamp(11px,1.32cqw,16px);font-weight:550;letter-spacing:.025em;white-space:nowrap}
+#hero .copy .cta{height:clamp(38px,4cqw,48px);margin:clamp(13px,1.75cqw,24px) 0 0;padding:0 18px;color:var(--deep);background:white;border-radius:12px;gap:12px;font-size:clamp(13px,1.3cqw,16px);font-weight:740;letter-spacing:-.024em;white-space:nowrap}
+#hero .cta svg{height:18px;width:18px;stroke-width:2.25;color:var(--accent)}
+#hero .cta:hover{background:#fff1f2}
+#hero #monitor{position:absolute;right:5%;top:47%;width:min(50%,480px);z-index:1;transform:translateY(-50%) rotate(-3deg);filter:drop-shadow(0 18px 12px #16020aad);overflow:visible}
+#monitor svg{display:block;width:100%;height:auto}
+#hero #mouse{right:0;inset-block:0;width:61%;height:100%;z-index:1;mask-image:linear-gradient(90deg,transparent 1%,#000 39%);-webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 39%)}
+#hero #mouse img{width:100%;height:100%;object-fit:cover;object-position:50% 51%}
+#hero #dots,#hero .switcher{bottom:4%;display:flex;align-items:center}
+#hero #dots{left:6.25%;right:auto;gap:1px}
+#hero #dots button{height:26px;min-width:22px;justify-content:center}
+#hero #dots button:before{height:5px;width:6px;background:#ffffff6b}
+#hero #dots button.chosen:before{width:27px;background:#fff}
+#hero .switcher{right:3.8%;gap:9px}
+#hero .switcher button{display:grid;place-items:center;height:36px;width:36px;padding:0;border:1px solid #ffffff4f;background:#1d132a54;color:#fff}
+#hero .switcher svg{height:17px;width:17px}
+#hero .switcher button:hover{background:#ffffff2a}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes enterProduct{from{opacity:.2;translate:10px 0}to{opacity:1;translate:0 0}}
+ #hero .copy,#hero #mouse,#hero #monitor{animation:enterProduct .25s ease-out both}
+}
+@media(min-width:761px) and (max-width:1020px){#hero #monitor{width:46%;right:5.5%}#hero .copy h1{font-size:5.5cqw}}
+@media(max-width:760px){
+ body .wrap{width:92%}
+ main.wrap{padding-top:0}
+ #new-arrivals-section{margin-inline:calc(-100vw * .04)}
+ #hero{height:clamp(208px,55.7vw,315px);border-radius:0}
+ #hero .copy{left:5.25%;width:42%;padding-bottom:4cqw}
+ #hero .eyeline{font-size:clamp(9.5px,2.44cqw,13px);gap:.62em;letter-spacing:.1em;padding-block:3px}
+ #hero .copy h1{font-size:clamp(26px,7.7cqw,48px);letter-spacing:-.052em;line-height:1;margin:2.25cqw 0 0;transform:skew(-6deg) scaleX(.77)}
+ #hero .copy p{font-size:clamp(9px,2.37cqw,13px);line-height:1.35;letter-spacing:0;margin-top:1.75cqw}
+ #hero .copy .cta{height:clamp(34px,8.95cqw,43px);gap:8px;padding:0 clamp(10px,3.1cqw,16px);border-radius:9px;font-size:clamp(11px,2.95cqw,15px);margin-top:3cqw}
+ #hero .copy .cta svg{width:1.28em;height:1.28em}
+ #hero #monitor{width:53%;right:1.7%;top:46%}
+ #hero #mouse{width:58%;mask-image:linear-gradient(90deg,transparent,#000 29%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 29%)}
+ #hero #dots{left:5.25%;bottom:2%}
+ #hero #dots button{min-width:18px;height:24px}
+ #hero #dots button.chosen:before{width:23px}
+ #hero .switcher{right:4.35%;bottom:3.8%;gap:6px}
+ #hero .switcher button{width:32px;height:32px}
+}
+#city-service{margin:12px 0 0;border-radius:12px}
+#city-service #city-notice{min-height:41px;gap:10px;padding:6px 14px}
+#city-notice strong{font-size:14px;font-weight:660;letter-spacing:-.015em;line-height:1.3}
+#city-notice .city-truck{height:25px;width:25px;border-radius:8px}
+#city-notice .city-truck svg{width:16px;height:16px}
+#city-notice .city-more{font-size:12px}
+#city-notice .city-sky{width:25%;right:12%}
+#track-banner:not([hidden]){margin:12px 0 0}
+@media(max-width:760px){
+ #city-service{margin:0 -4vw;border-radius:0;border:0;border-bottom:1px solid #f9e6e8}
+ #city-service #city-notice{min-height:36px;padding:6px 4vw;gap:8px;background:#fff3f4;color:#8f1930}
+ #city-notice .city-truck{background:transparent;color:#da1330;width:18px;height:18px}
+ #city-notice .city-truck svg{width:18px;height:18px}
+ #city-notice strong{font-size:clamp(11px,3.06vw,13px);font-weight:610;letter-spacing:-.012em}
+ #city-notice .city-more svg{width:16px;height:16px}
+ .city-info{padding:13px 4vw}
+}
+
+/* The catalog stays in a single horizontal row. */
+#catalog-section{min-width:0;margin-top:25px;scroll-margin-top:3px}
+.catalog-head,.catalog-actions,.small-tool,.category-rail,.category-pill,#catalog-strip,.cat-scroll,#shop-search,.filter-row,.filter-bottom,.filter-bottom button{display:flex;align-items:center}
+.catalog-head{gap:10px;min-width:0}
+#catalog-title{gap:.39em;padding-inline-start:4px;max-width:none;font-size:clamp(25px,2.6vw,34px);font-weight:900;text-transform:uppercase;letter-spacing:-.05em;line-height:1;color:var(--deep);white-space:nowrap}
+#catalog-title:before{content:none}
+#catalog-title .speed-mark{color:var(--accent);width:.82em;height:.78em;transform:skew(-21deg)}
+#catalog-title span:last-child{transform:skew(-6deg)}
+#product-count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:25px;min-height:24px;color:#be102a;background:#ffe9ec;padding:3px 8px;border-radius:16px;font-size:13px;line-height:1.2;font-weight:750}
+#product-count-badge:empty{display:none}
+.catalog-actions{gap:8px;margin-left:auto}
+.small-tool,.cat-scroll,#shop-search{border:1px solid #dfe2e8;border-radius:14px;background:#fff;height:40px;line-height:1.1}
+.small-tool,.cat-scroll{justify-content:center;font-size:14px;letter-spacing:-.02em;font-weight:660;padding:0 14px;gap:7px}
+.small-tool svg,.cat-scroll svg,#shop-search svg{width:18px;height:18px;flex:none}
+.small-tool[aria-expanded=true],.small-tool.applied{color:#c5102c;border-color:#f6b7bf;background:#fff4f5}
+.small-tool.applied{position:relative}
+.small-tool.applied:after{position:absolute;content:"";width:8px;height:8px;background:var(--accent);top:-3px;right:-2px;border-radius:50%}
+#search-open{display:none}
+#shop-search{margin:12px 0 2px;gap:9px;padding-left:12px;height:46px;color:#6a7588}
+#shop-search:focus-within{border-color:#fa5365;box-shadow:0 0 0 2px #ef20300f}
+#shop-search input{flex:1 1 auto;min-width:0;height:100%;font-size:16px;font-weight:480;outline:0;background:transparent;color:var(--ink)}
+#shop-search button{display:grid;place-items:center;width:40px;height:40px}
+#shop-filters{margin-top:14px;border-radius:16px;border:1px solid var(--edge);padding:14px 16px 10px;background:#f7f8fa}
+.filter-row{flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#shop-filters #modes{order:0;width:auto;gap:5px;margin-right:auto;margin-left:0;justify-content:flex-start;scrollbar-width:none}
+#shop-filters #modes button{height:36px;padding-inline:11px;font-size:13px;flex:none}
+#shop-filters .sort{margin-left:0;max-width:100%;justify-content:center}
+#shop-filters .sort select{min-width:0}
+#shop-filters #recent-button{width:auto;height:38px;padding-inline:12px}
+#shop-filters .catalogbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0}
+#shop-filters .catalogbar select{width:auto;max-width:100%;height:38px;font-size:13px;padding:0 6px;min-width:100px}
+#shop-filters .fx-controls{gap:6px}
+#shop-filters .fx-group button{min-width:50px;font-size:13px}
+#shop-filters #fx-head{width:auto;padding:0 6px}
+#shop-filters #fx-head span{display:inline}
+.filter-bottom{margin-top:12px;padding-top:7px;border-top:1px solid #e3e6ea;justify-content:space-between;gap:10px}
+.filter-bottom button{gap:8px;line-height:1.25;font-size:13px;font-weight:650;min-height:36px}
+.filter-bottom button:first-child{color:#c4112d;text-align:left}
+.filter-bottom button:last-child{color:#555d68}
+.filter-bottom svg{width:16px;height:16px;flex:none}
+.category-rail{gap:9px;margin:14px 0 18px;position:relative;min-width:0}
+#catalog-strip{gap:9px;flex:1 1 auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;min-width:0;-webkit-overflow-scrolling:touch;padding-block:3px;scroll-padding-inline:8px}
+#catalog-strip::-webkit-scrollbar,#modes::-webkit-scrollbar{display:none}
+.cat-scroll{border-radius:50%;height:39px;width:39px;padding:0;flex:none}
+.cat-scroll:disabled{color:#acb3bf;background:#f7f8f9;cursor:default}
+.category-pill{height:42px;border-radius:22px;border:1px solid #dfe3ea;background:#fff;color:#232833;gap:8px;letter-spacing:-.017em;padding:0 17px;font-weight:640;font-size:14px;flex:none;white-space:nowrap;transition:color .15s,background-color .15s,border-color .15s}
+.category-pill svg{width:18px;height:18px;stroke-width:1.85;flex:none;pointer-events:none}
+.category-pill[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 4px #d0193324}
+.category-pill:focus-visible{outline-color:#35425f;outline-offset:-3px}
+@media(hover:hover){
+ .category-pill[aria-pressed=false]:hover,.cat-scroll:enabled:hover,.small-tool:hover{border-color:#f48090;color:#c6172f;background:#fff7f8}
+}
+#budget-chip{max-width:100%;min-height:36px}
+#products-grid{gap:18px}
+#products-grid .item{--card-tint:#f3f5f8;--card-pad:15px;border:1px solid #e7e8ee;box-shadow:none;border-radius:18px;min-width:0;padding:0 var(--card-pad) var(--card-pad);overflow:hidden}
+#products-grid .item:nth-of-type(6n+1){--card-tint:#f0f2ff}
+#products-grid .item:nth-of-type(6n+2){--card-tint:#e6f6f3}
+#products-grid .item:nth-of-type(6n+3){--card-tint:#fff0ec}
+#products-grid .item:nth-of-type(6n+4){--card-tint:#edf5ff}
+#products-grid .item:nth-of-type(6n+5){--card-tint:#f8efff}
+#products-grid .item>.photo{position:relative;isolation:isolate;width:calc(100% + 2 * var(--card-pad));height:clamp(200px,16.6vw,244px);max-height:none;margin:0 calc(-1 * var(--card-pad)) 14px;padding:26px 11% 14px;background:linear-gradient(145deg,#ffffff26,transparent),var(--card-tint)}
+#products-grid .photo img{width:100%;height:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+#products-grid .cardline{inset:12px 11px auto}
+#products-grid .heart,#products-grid .compbtn{background:#fffffff0;box-shadow:0 1px 5px #26213708;color:#383c48}
+#products-grid .cardtools button.active{color:var(--accent)}
+#products-grid .stamp{font-size:10.5px;font-weight:790;line-height:1.28;padding:5px 8px;border-radius:8px}
+#products-grid .stamp.fresh{background:white;color:#106342}
+#products-grid .item h3{font-size:16px;letter-spacing:-.031em;line-height:1.32;font-weight:745}
+#products-grid .item p{font-size:12px}
+#products-grid .meta{min-height:15px}
+#products-grid .cost{font-size:17px;gap:9px;min-width:0}
+#products-grid .cost .buy{border-radius:12px}
+#products-grid #bestsellers{grid-column:1/-1;grid-row:3;margin:8px 0 10px;min-width:0}
+#leaders{margin-top:26px}
+@media(min-width:961px){
+ #products-grid #bestsellers{grid-row:2}
+ #leaders{padding:4px 20px 12px;height:auto}
+ #ranking{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;max-height:218px}
+ #ranking .rankrow{padding-block:11px}
+ #leaders .rankhead{height:56px}
+ #leaders .allreviews{min-height:38px}
+}
+@media(max-width:1100px){#products-grid{gap:13px}#products-grid .item{--card-pad:12px}}
+@media(max-width:960px){
+ #shop-filters #modes{flex-basis:100%;order:-1}
+ #shop-filters .fx-controls{margin-left:0}
+}
+@media(max-width:760px){
+ #catalog-section{margin-top:16px}
+ .catalog-head{gap:7px}
+ #catalog-title{font-size:clamp(17px,5.25vw,25px);gap:.35em;letter-spacing:-.055em;padding-left:3px}
+ #product-count-badge{min-width:20px;min-height:20px;font-size:11px;padding:3px 6px}
+ .catalog-actions{gap:6px}
+ .small-tool{height:36px;border-radius:13px;gap:5px;padding-inline:10px;font-size:12px}
+ .small-tool svg{width:17px;height:17px;stroke-width:2}
+ #search-open{display:flex}
+ #filter-open{width:36px;padding:0}
+ #filter-open span{display:none}
+ #shop-filters{padding:10px}
+ #shop-filters #modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;overflow:visible}
+ #shop-filters #modes button{justify-content:center;gap:5px;line-height:1.2;font-size:12px;padding:0 4px}
+ #shop-filters #modes svg{display:block;width:15px;height:15px}
+ #shop-filters .sort{flex:auto;height:38px;font-size:13px;gap:5px}
+ #shop-filters .sort svg{display:block}
+ #shop-filters .catalogbar{gap:8px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr)}
+ #shop-filters .catalogbar select,#shop-filters .catalogbar.has-category select{font-size:12px;width:100%;min-width:0;max-width:none;grid-column:auto}
+ #shop-filters .fx-controls{grid-column:1/-1;width:100%;justify-content:space-between}
+ #shop-filters .fx-group button{min-width:39px;font-size:12px}
+ #shop-filters #fx-head{font-size:11px;line-height:1.2;text-align:left}
+ .filter-bottom button{font-size:12px;gap:6px}
+ .category-rail{margin:9px -4vw 11px;display:block}
+ #catalog-strip{gap:7px;padding:3px 4vw;scroll-padding-inline:4vw}
+ .category-pill{height:36px;padding:0 13px;gap:6px;font-size:12.5px}
+ .category-pill svg{width:16px;height:16px}
+ .cat-scroll{display:none}
+ #products-grid{gap:13px 10px}
+ #products-grid .item{--card-pad:11px;border-radius:15px}
+ #products-grid .item>.photo{height:clamp(145px,43vw,235px);margin-bottom:10px;padding:25px 10% 11px}
+ #products-grid .item .meta{color:#6a7180;font-size:10px;line-height:1.25;min-height:13px}
+ #products-grid .item .meta time{display:none}
+ #products-grid .item h3{font-size:clamp(13px,3.6vw,16px);line-height:1.29;letter-spacing:-.025em;margin:4px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #products-grid .item>p{display:none}
+ #products-grid .item .cost{font-size:clamp(13px,3.75vw,17px);line-height:1.25;gap:7px}
+ #products-grid .cost .buy{height:36px;margin-top:0;border-radius:10px;gap:6px}
+ #products-grid .cardline{inset:8px 8px auto}
+ #products-grid .stamp{font-size:9px;padding:4px 6px;border-radius:7px}
+ #products-grid .heart,#products-grid .compbtn{width:29px;height:29px}
+ #products-grid .cardtools svg{width:16px;height:16px}
+ #products-grid .cardtools{gap:5px}
+ #products-grid #bestsellers{margin:6px 0 7px}
+ #pager{position:static;padding:0;box-shadow:none}
+ #shop-dock{border:1px solid #e9ebf1;border-bottom:0;backdrop-filter:blur(15px);background:#ffffffed;padding:6px 5px max(6px,env(safe-area-inset-bottom))}
+ #shop-dock .dock-btn{min-width:0;row-gap:1px;font-size:11px;line-height:1.1;min-height:49px;justify-content:center;color:#5b6372}
+ #shop-dock .dock-btn>span:last-child{font-weight:600;font-size:clamp(9px,2.6vw,11px);max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;line-height:1.25;margin-top:3px}
+ #shop-dock .dock-btn svg{width:20px;height:20px;stroke-width:1.8}
+ #shop-dock .dock-btn.bg-red-50{background:#fff0f2;color:#d91730}
+ #wish-badge,#dock-cart-badge{line-height:1.35}
+}
+@media(max-width:374px){
+ #catalog-title{font-size:17px}
+ .small-tool{padding-inline:8px}
+ #products-grid .item{--card-pad:9px}
+ #products-grid .item>.photo{height:42vw}
+ .category-pill{padding-inline:11px;font-size:12px}
+ #search-open{width:36px}
+ #search-open span{display:none}
+ #shop-filters #fx-head span{display:none}
+}
+@media(min-width:761px){
+ #hero #monitor{width:min(38vw,475px);right:8%}
+ #hero #mouse{width:min(42vw,513px);right:4.5%;mask-image:linear-gradient(90deg,transparent,#000 19% 83%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 19% 83%,transparent)}
+}
+@media(min-width:660px) and (max-width:760px){#hero #monitor{width:49%;right:3%}}
+@media(max-width:398px){#catalog-title{font-size:clamp(16px,4.96vw,19.5px)}}
 </style></head>
 <body>
 <canvas aria-hidden="true" hidden id="snow-layer"></canvas>
 <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] max-w-[92vw] space-y-2 pointer-events-none" aria-live="polite"></div>
-<div class="linebar"><div class="wrap">
-<span><i data-lucide="map-pin"></i> Abu Sahiy R blok, 21-do'kon</span>
-<a href="#reviews-section">Mijozlar fikri</a>
-<button onclick="openAddProductModal()"><i data-lucide="plus"></i>Mahsulot qo'shish</button>
-<a href="tel:+998946810750"><i data-lucide="phone"></i> +998 (94) 681-07-50</a>
-<button id="snow-switch" type="button" role="switch" aria-checked="false" aria-label="Qor yog‘ishi" title="Qor yog‘ishi"><i data-lucide="snowflake"></i><span>Qor</span><em aria-hidden="true"></em></button>
-<button class="mobilehelp" onclick="event.stopPropagation();toggleSupportPopover()"><i data-lucide="message-circle"></i>Yordam</button><label><i data-lucide="globe"></i><select id="lang-select" aria-label="Til / Язык / Language"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select></label>
-</div></div>
-<header>
-<div class="wrap toolbar">
-<button class="brand" onclick="resetFilters();window.scrollTo(0,0)"><svg viewBox="0 0 100 100"><path d="M50 6L88 28V41L50 63L31 52V65L50 76L88 54V72L50 94L12 72V28L50 6ZM50 27L31 38L50 49L69 38Z" fill="currentColor"/></svg><b>ADMIN<span>PC</span></b></button>
-                    <div class="relative shrink-0" id="catalog-dropdown-wrapper">
-                        <button id="catalog-menu-btn" onclick="toggleCatalogMenu(event)" 
-                            class="flex items-center gap-1.5 px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-sm shadow-red-600/20 transition-all cursor-pointer">
-                            <i data-lucide="layout-grid" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
-                            <span>Katalog</span>
-                            <i id="catalog-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200"></i>
-                        </button>
-
-                        <!-- Ochiladigan Katalog Menyusi (Mobil ekrandan chiqib ketmaydi) -->
-                        <div id="catalog-dropdown" class="hidden fixed sm:absolute left-3 sm:left-0 right-3 sm:right-auto mt-2 sm:w-80 max-w-[calc(100vw-1.5rem)] bg-white/95 backdrop-blur-xl border border-slate-200 rounded-2xl shadow-2xl shadow-slate-900/15 py-2 z-50 overflow-hidden">
-                            <div class="px-4 py-2 border-b border-slate-100 flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Bo'limni tanlang</span>
-                                <span class="w-2 h-2 rounded-full bg-red-600"></span>
-                            </div>
-                            <div id="category-tabs" class="flex flex-col py-1 max-h-[60vh] overflow-y-auto">
-                                <!-- JS orqali to'ldiriladi -->
-                            </div>
-                        </div>
-                    </div>
-
-<label class="finder"><i data-lucide="search"></i><input id="search-input" aria-label="Mahsulot qidirish..." placeholder="Mahsulot qidirish..." type="search"><kbd>/</kbd></label>
-<input hidden id="mobile-search-input"><button hidden id="clear-search-btn" onclick="clearSearch()"></button>
-<div class="tools">
+<header id="shop-head">
+ <div class="wrap toolbar">
+  <button type="button" class="brand" onclick="shopHome()" aria-label="ADMIN PC"><svg aria-hidden="true" viewBox="0 0 100 100"><path d="M50 6L88 28V41L50 63L31 52V65L50 76L88 54V72L50 94L12 72V28L50 6ZM50 27L31 38L50 49L69 38Z" fill="currentColor"/></svg><b>ADMIN<span>PC</span></b></button>
+  <label class="finder"><i data-lucide="search"></i><input id="search-input" aria-label="Mahsulot qidirish..." placeholder="Mahsulot qidirish..." type="search" autocomplete="off"><kbd>/</kbd></label>
+  <div class="tools">
 <button onclick="openCompare()" title="Taqqoslash"><i data-lucide="scale"></i><small id="compare-count"></small><span>Taqqoslash</span></button>
 <button onclick="openWishlist()" title="Sevimlilar"><i data-lucide="heart"></i><small id="wish-count"></small><span>Sevimlilar</span></button>
 <button onclick="openProfileModal()" title="Profil"><i data-lucide="user-round"></i><span>Profil</span></button>
 <button onclick="toggleCart()" title="Savat"><i data-lucide="shopping-cart"></i><small id="cart-badge">0</small><span>Savat</span></button>
 </div>
-</div>
+  <div class="head-actions">
+   <a href="tel:+998946810750" class="head-round" aria-label="Qo‘ng‘iroq qilish" title="+998 94 681 07 50"><i data-lucide="phone"></i></a>
+   <button type="button" id="menu-open" class="head-round" aria-label="Menyu" aria-haspopup="dialog" aria-controls="shop-menu" aria-expanded="false" onclick="openShopMenu()"><i data-lucide="menu"></i></button>
+  </div>
+ </div>
 </header>
-<div class="catline"><div class="wrap" id="quick-cats"></div></div>
+<dialog id="shop-menu" aria-labelledby="menu-heading">
+ <div class="menu-top">
+  <h2 id="menu-heading">Menyu</h2>
+  <label class="menu-lang"><i data-lucide="globe"></i><select id="lang-select" aria-label="Til / Язык / Language"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select></label>
+  <button type="button" class="menu-close" aria-label="Yopish" onclick="closeCatalogMenu()" autofocus><i data-lucide="x"></i></button>
+ </div>
+ <div class="menu-inside">
+  <div class="shortcuts">
+   <button type="button" onclick="closeCatalogMenu();openProfileModal()"><i data-lucide="user-round"></i><span>Profil</span></button>
+   <button type="button" onclick="closeCatalogMenu();openCompare()"><i data-lucide="scale"></i><span>Taqqoslash</span><small id="menu-comparisons"></small></button>
+   <button type="button" onclick="closeCatalogMenu();openTracking()"><i data-lucide="package"></i><span>Buyurtmalarim</span></button>
+   <button type="button" onclick="event.stopPropagation();closeCatalogMenu();toggleSupportPopover()"><i data-lucide="message-circle"></i><span>Yordam</span></button>
+  </div>
+  <button class="menu-picker" type="button" onclick="closeCatalogMenu();openPicker()"><i data-lucide="sliders-horizontal"></i><span>Budjetga mos tanlov</span><i data-lucide="arrow-up-right"></i></button>
+  <div class="menu-title"><h3>Bo‘limlar</h3><span>21</span></div>
+  <div id="category-tabs"></div>
+  <div class="menu-more">
+   <button type="button" onclick="closeCatalogMenu();byId('city-service').open=true;byId('city-service').scrollIntoView({block:'start'})"><i data-lucide="truck"></i><span>Yetkazib berish</span></button>
+   <a href="#reviews-section" onclick="closeCatalogMenu()"><i data-lucide="messages-square"></i><span>Mijozlar fikri</span></a>
+   <button type="button" onclick="closeCatalogMenu();openAddProductModal()"><i data-lucide="plus"></i><span>Mahsulot qo'shish</span></button>
+   <button id="snow-switch" type="button" role="switch" aria-checked="false" aria-label="Qor yog‘ishi" title="Qor yog‘ishi"><i data-lucide="snowflake"></i><span>Qor</span><em aria-hidden="true"></em></button>
+  </div>
+  <div class="menu-contact"><a href="tel:+998946810750"><i data-lucide="phone"></i> +998 (94) 681-07-50</a><p><i data-lucide="map-pin"></i><span>Abu Sahiy R blok, 21-do'kon</span></p></div>
+ </div>
+</dialog>
 <main class="wrap">
 <dialog id="method"><button class="dismiss" onclick="this.parentElement.close()" aria-label="Yopish">×</button><h2>TOP reyting</h2><p>Avval shu brauzerda baholangan mahsulotlar, keyin Telegramdagi reaksiyalar soni bo‘yicha saralangan mahsulotlar ko‘rsatiladi. Takroriy postlarning eng ko‘p reaksiya olgani hisobga olinadi. Umumiy narx ro‘yxatlari reytingga kirmaydi.</p><button class="cta" onclick="this.parentElement.close();writeReview()">Izoh qoldirish</button></dialog>
 <dialog id="compare"><button class="dismiss" onclick="this.parentElement.close()" aria-label="Yopish">×</button><h2>Taqqoslash</h2><div id="comparison"></div></dialog>
@@ -960,7 +1244,16 @@ body:has(#cart-drawer:not([inert])) #toast-container{display:none}
 <div id="last-items"></div>
 <button class="erase" onclick="forgetRecent()"><i data-lucide="trash-2"></i>Tarixni tozalash</button>
 </dialog>
-<section id="catalog-section">
+<section id="new-arrivals-section" aria-label="Yangilar">
+ <div id="hero" role="region" aria-label="Yangi mahsulotlar">
+  <div id="scene" aria-live="polite" aria-atomic="true"></div>
+  <div id="dots"></div>
+  <div class="switcher">
+   <button type="button" onclick="slide(-1)" aria-label="Oldingi yangilik"><i data-lucide="chevron-left"></i></button>
+   <button type="button" onclick="slide(1)" aria-label="Keyingi yangilik"><i data-lucide="chevron-right"></i></button>
+  </div>
+ </div>
+</section>
 <button type="button" id="track-banner" hidden onclick="openTracking()"><i data-lucide="truck"></i><span></span><i data-lucide="chevron-right"></i></button>
 <details id="city-service">
  <summary id="city-notice">
@@ -983,16 +1276,26 @@ body:has(#cart-drawer:not([inert])) #toast-container{display:none}
   </div>
  </div>
 </details>
-<section id="bestsellers" aria-labelledby="best-heading" hidden>
- <div class="best-head"><span class="best-flag"><i data-lucide="trending-up"></i>TOP 3</span><h2 id="best-heading">Eng ko‘p sotilganlar</h2></div>
- <div id="best-list"></div>
-</section>
-<div class="shelf">
-<h2 id="catalog-title">Katalog</h2><span id="product-count-badge"></span>
-<div id="modes"><button onclick="resetFilters()">Barchasi</button><button onclick="modeChange('sale')"><i data-lucide="badge-percent"></i>Chegirmalar</button><button onclick="modeChange('new')">Yangilar</button><button onclick="modeChange('rank')"><i data-lucide="trophy"></i>TOP reyting</button></div>
-<button id="recent-button" title="Oxirgi ko‘rilganlar" hidden onclick="historyView()"><i data-lucide="history"></i></button><label class="sort"><i data-lucide="arrow-down-up"></i><select id="sort-select" aria-label="Saralash" onchange="renderProducts()"><option value="default">Tavsiya etilgan</option><option value="price-asc">Arzonroq</option><option value="price-desc">Qimmatroq</option><option value="rating">Reyting bo‘yicha</option></select></label>
-</div>
-<div id="budget-chip" hidden><button onclick="openPicker()"><i data-lucide="sliders-horizontal"></i><span>Budjet</span><b id="max-value"></b></button><button aria-label="O‘chirish" onclick="ceiling=null;renderProducts()"><i data-lucide="x"></i></button></div><div class="catalogbar"><select aria-label="Bo‘limlar" id="choosecat" onchange="filterByCategory(categories[this.selectedIndex])"><option>Barcha 21 bo‘lim</option><option>Monitorlar</option><option>Sichqonchalar</option><option>Klaviaturalar</option><option>Quloqchinlar</option><option>Videokartalar</option><option>Protsessorlar</option><option>Ona platalar</option><option>Operativ xotira</option><option>SSD va HDD</option><option>Korpuslar</option><option>Quvvat bloklari</option><option>Sovitish</option><option>Kreslolar</option><option>Kronshteynlar</option><option>Gilamchalar</option><option>Mikrofonlar</option><option>Kolonkalar</option><option>Veb-kameralar</option><option>Tarmoq</option><option>Kabel va adapter</option><option>Aksessuarlar</option></select>
+<section id="catalog-section" aria-labelledby="catalog-title">
+ <div class="catalog-head">
+  <h2 id="catalog-title"><span class="speed-mark" aria-hidden="true"></span><span>Mahsulotlar</span></h2>
+  <span id="product-count-badge" aria-live="polite" aria-atomic="true"></span>
+  <div class="catalog-actions">
+   <button type="button" id="search-open" class="small-tool" onclick="toggleShopSearch()" aria-label="Qidirish" aria-controls="shop-search" aria-expanded="false"><i data-lucide="search"></i><span>Qidirish</span></button>
+   <button type="button" id="filter-open" class="small-tool" onclick="toggleShopFilters()" aria-controls="shop-filters" aria-expanded="false" aria-label="Filtrlar"><i data-lucide="sliders-horizontal"></i><span>Filtrlar</span></button>
+  </div>
+ </div>
+ <div id="shop-search" hidden>
+  <i data-lucide="search"></i>
+  <input type="search" autocomplete="off" id="mobile-search-input" enterkeyhint="search" aria-label="Mahsulot qidirish..." placeholder="Mahsulot qidirish...">
+  <button type="button" aria-label="Yopish" onclick="hideShopSearch(true)"><i data-lucide="x"></i></button>
+ </div>
+ <div id="shop-filters" hidden>
+  <div class="filter-row">
+   <div id="modes"><button onclick="resetFilters()">Barchasi</button><button onclick="modeChange('sale')"><i data-lucide="badge-percent"></i>Chegirmalar</button><button onclick="modeChange('new')">Yangilar</button><button onclick="modeChange('rank')"><i data-lucide="trophy"></i>TOP reyting</button></div>
+   <button id="recent-button" title="Oxirgi ko‘rilganlar" hidden onclick="historyView()"><i data-lucide="history"></i></button><label class="sort"><i data-lucide="arrow-down-up"></i><select id="sort-select" aria-label="Saralash" onchange="renderProducts()"><option value="default">Tavsiya etilgan</option><option value="price-asc">Arzonroq</option><option value="price-desc">Qimmatroq</option><option value="rating">Reyting bo‘yicha</option></select></label>
+  </div>
+  <div class="catalogbar"><select aria-label="Bo‘limlar" id="choosecat" onchange="filterByCategory(categories[this.selectedIndex])"><option>Barcha 21 bo‘lim</option><option>Monitorlar</option><option>Sichqonchalar</option><option>Klaviaturalar</option><option>Quloqchinlar</option><option>Videokartalar</option><option>Protsessorlar</option><option>Ona platalar</option><option>Operativ xotira</option><option>SSD va HDD</option><option>Korpuslar</option><option>Quvvat bloklari</option><option>Sovitish</option><option>Kreslolar</option><option>Kronshteynlar</option><option>Gilamchalar</option><option>Mikrofonlar</option><option>Kolonkalar</option><option>Veb-kameralar</option><option>Tarmoq</option><option>Kabel va adapter</option><option>Aksessuarlar</option></select>
 <select aria-label="E’lon yili" id="year" onchange="renderProducts()"><option value="">2025–2026</option><option>2026</option><option>2025</option></select>
 <div class="fx-controls">
  <div class="fx-group" role="group" aria-label="Valyuta">
@@ -1002,6 +1305,22 @@ body:has(#cart-drawer:not([inert])) #toast-container{display:none}
  </div>
  <button type="button" aria-label="Valyuta kurslari" id="fx-head" aria-haspopup="dialog" onclick="byId('fx-pane').showModal()"><i data-lucide="info"></i><span>Kurs va narxlar</span></button>
 </div></div>
+
+  <div class="filter-bottom">
+   <button type="button" onclick="openPicker()"><i data-lucide="wallet"></i><span>Budjetga mos tanlov</span></button>
+   <button type="button" onclick="resetFilters()"><i data-lucide="rotate-ccw"></i><span>Tozalash</span></button>
+  </div>
+ </div>
+ <div class="category-rail">
+  <button type="button" id="cats-back" class="cat-scroll" onclick="scrollCategories(-1)" aria-label="Oldingi bo‘limlar" aria-controls="catalog-strip" disabled><i data-lucide="chevron-left"></i></button>
+  <div id="catalog-strip" role="group" aria-label="Bo‘limlar"></div>
+  <button type="button" id="cats-next" class="cat-scroll" onclick="scrollCategories(1)" aria-label="Keyingi bo‘limlar" aria-controls="catalog-strip"><i data-lucide="chevron-right"></i></button>
+ </div>
+ <div id="budget-chip" hidden><button onclick="openPicker()"><i data-lucide="sliders-horizontal"></i><span>Budjet</span><b id="max-value"></b></button><button aria-label="O‘chirish" onclick="ceiling=null;renderProducts()"><i data-lucide="x"></i></button></div>
+<section id="bestsellers" aria-labelledby="best-heading" hidden>
+ <div class="best-head"><span class="best-flag"><i data-lucide="trending-up"></i>TOP 3</span><h2 id="best-heading">Eng ko‘p sotilganlar</h2></div>
+ <div id="best-list"></div>
+</section>
 <dialog id="fx-pane" aria-labelledby="fx-title" onclick="if(event.target===this && !this.matches(':hover')) this.close()">
  <button type="button" class="dismiss" aria-label="Yopish" onclick="byId('fx-pane').close()">×</button>
  <h2 id="fx-title">Valyuta kurslari</h2>
@@ -1030,18 +1349,11 @@ body:has(#cart-drawer:not([inert])) #toast-container{display:none}
             </div>
         </section>
 
-        <section class="feature" id="new-arrivals-section">
-<div id="hero">
-<div id="scene"></div>
-<div class="switcher"><button onclick="slide(-1)" aria-label="Oldingi yangilik"><i data-lucide="chevron-left"></i></button><button onclick="slide(1)" aria-label="Keyingi yangilik"><i data-lucide="chevron-right"></i></button></div>
-<div id="dots"></div>
-</div>
 <aside id="leaders">
-<div class="rankhead"><i data-lucide="trophy"></i><h2>TOP reyting</h2><button id="more-ranks" hidden onclick="resetFilters();modeChange('rank');byId('catalog-section').scrollIntoView()">Barchasi</button><button onclick="byId('method').showModal()" aria-label="Reyting haqida"><i data-lucide="info"></i></button></div>
+<div class="rankhead"><i data-lucide="trophy"></i><h2>TOP reyting</h2><button id="more-ranks" hidden onclick="showCollection('rank')">Barchasi</button><button onclick="byId('method').showModal()" aria-label="Reyting haqida"><i data-lucide="info"></i></button></div>
 <div id="ranking"></div>
 <button class="allreviews" onclick="byId('reviews-section').scrollIntoView()">Barcha izohlar <i data-lucide="arrow-right"></i></button>
 </aside>
-</section>
 <!-- Afzalliklar (Badges) -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
             <div class="bg-white/85 backdrop-blur-md border border-slate-200/90 rounded-xl sm:rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3 shadow-sm">
@@ -1244,20 +1556,23 @@ body:has(#cart-drawer:not([inert])) #toast-container{display:none}
     <!-- ========================================== -->
     <!-- SUZUVCHI PASTKI NAVIGATSIYA PANELI (Bottom Dock) -->
     <!-- ========================================== -->
-    <nav aria-label="Pastki navigatsiya" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md bg-white/95 backdrop-blur-xl border border-slate-200 rounded-full shadow-2xl shadow-slate-900/15 px-2 py-1.5">
+    <nav id="shop-dock" aria-label="Pastki navigatsiya" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md bg-white/95 backdrop-blur-xl border border-slate-200 rounded-full shadow-2xl shadow-slate-900/15 px-2 py-1.5">
         <div class="grid grid-cols-5 items-center gap-1">
-            <button id="dock-home" onclick="resetFilters();setActiveDock('home'); window.scrollTo({ top: 0, behavior: 'smooth' });"
+            <button id="dock-home" onclick="shopHome()"
                 class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full bg-red-50 text-red-600 transition-all">
                 <i data-lucide="home" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 <span class="text-[10px] sm:text-[11px] font-bold mt-0.5 truncate">Bosh sahifa</span>
             </button>
 
-            <button id="dock-catalog" onclick="closeCatalogMenu();resetFilters();setActiveDock('catalog'); document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });"
+            <button id="dock-catalog" onclick="chooseShopCategory(0)"
                 class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-slate-500 hover:text-red-600 hover:bg-slate-100 transition-all">
                 <i data-lucide="layout-grid" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 <span class="text-[10px] sm:text-[11px] font-semibold mt-0.5 truncate">Katalog</span>
             </button>
 
+            <button type="button" id="dock-search" class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-slate-500" onclick="focusSearchInput()">
+                <i data-lucide="search"></i><span>Qidirish</span>
+            </button>
             <button id="dock-wish" onclick="setActiveDock('wish'); openWishlist();" class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-slate-500 hover:text-red-600 hover:bg-slate-100 transition-all">
                 <span class="relative text-xl leading-5"><i data-lucide="heart"></i><span id="wish-badge" class="hidden absolute -top-1 -right-3 bg-red-600 text-white text-[10px] font-bold rounded-full px-1"></span></span>
                 <span class="text-[10px] sm:text-xs font-semibold">Sevimlilar</span>
@@ -1272,11 +1587,7 @@ body:has(#cart-drawer:not([inert])) #toast-container{display:none}
                 <span class="text-[10px] sm:text-[11px] font-semibold mt-0.5 truncate">Savat</span>
             </button>
 
-            <button id="dock-profile" onclick="setActiveDock('profile'); openProfileModal();"
-                class="dock-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full text-slate-500 hover:text-red-600 hover:bg-slate-100 transition-all">
-                <i data-lucide="user" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                <span class="text-[10px] sm:text-[11px] font-semibold mt-0.5 truncate">Profil</span>
-            </button>
+
         </div>
     </nav>
 
@@ -1888,106 +2199,155 @@ function resetDemoData() {
 
 
 const categoryIcons = {
-            "Barchasi": "layers",
-            "Protsessorlar": "cpu",
-            "Videokartalar": "monitor-play",
-            "Operativ xotira": "memory-stick",
-            "Noutbuklar": "laptop",
-            "Monitorlar": "monitor",
-            "Periferiya": "mouse"
-        };
-
-        let selectedCategory = "Barchasi";
-        let searchQuery = "";
-
-        // Narxni chiroyli formatlash
-        
-// Katalog menyusini ochish/yopish
-        function toggleCatalogMenu(event) {
-            if (event) event.stopPropagation();
-            const dropdown = document.getElementById('catalog-dropdown');
-            const chevron = document.getElementById('catalog-chevron');
-            const isHidden = dropdown.classList.contains('hidden');
-
-            if (isHidden) {
-                dropdown.classList.remove('hidden');
-                chevron.classList.add('rotate-180');
-            } else {
-                dropdown.classList.add('hidden');
-                chevron.classList.remove('rotate-180');
-            }
-        }
-
-        function closeCatalogMenu() {
-            const dropdown = document.getElementById('catalog-dropdown');
-            const chevron = document.getElementById('catalog-chevron');
-            if (dropdown && !dropdown.classList.contains('hidden')) {
-                dropdown.classList.add('hidden');
-                chevron.classList.remove('rotate-180');
-            }
-        }
-
-        document.addEventListener('click', (e) => {
-            const wrapper = document.getElementById('catalog-dropdown-wrapper');
-            if (wrapper && !wrapper.contains(e.target)) {
-                closeCatalogMenu();
-            }
-        });
-
-        // Katalog menyusidagi toifalarni chizish
-        function renderCategories() {
-            const container = document.getElementById('category-tabs');
-            container.innerHTML = categories.map(cat => {
-                const isActive = selectedCategory === cat;
-                const iconName = categoryIcons[cat] || "tag";
-                return `
-                    <button onclick="filterByCategory('${cat}')" 
-                        class="w-full px-5 py-3.5 text-left text-base font-semibold flex items-center justify-between transition-colors ${
-                            isActive 
-                            ? 'bg-red-50 text-red-600' 
-                            : 'text-slate-700 hover:bg-slate-50 hover:text-red-600'
-                        }">
-                        <span class="flex items-center gap-2.5">
-                            <span>${cat}</span>
-                        </span>
-                        ${isActive ? '<i data-lucide="check" class="w-4 h-4 text-red-600"></i>' : ''}
-                    </button>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        function filterByCategory(cat) {
-resetFilters();
-            selectedCategory = cat;
-            if(cat===cpuCategory)byId('sort-select').value='price-asc';
-            document.getElementById('catalog-title').textContent = cat === "Barchasi" ? "Katalog" : cat;
-            closeCatalogMenu();
-            renderCategories();
-            renderProducts();
-            const catalogEl = document.getElementById('catalog-section');
-            if (catalogEl) {
-                catalogEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        function resetFilters(e) {
- byId('year').value='';pageNumber=0;
-ceiling=null;
-mode="all";
-            if (e) e.preventDefault();
-            selectedCategory = "Barchasi";
-            searchQuery = "";
-            document.getElementById('search-input').value = "";
-            document.getElementById('mobile-search-input').value = "";
-            const clearBtn = document.getElementById('clear-search-btn');
-            if (clearBtn) clearBtn.classList.add('hidden');
-            document.getElementById('sort-select').value = "default";
-            document.getElementById('catalog-title').textContent = "Katalog";
-            renderCategories();
-            renderProducts();
-        }
+ "Barchasi":"layout-grid","Monitorlar":"monitor","Sichqonchalar":"mouse","Klaviaturalar":"keyboard",
+ "Quloqchinlar":"headphones","Videokartalar":"monitor-play","Protsessorlar":"cpu","Ona platalar":"circuit-board",
+ "Operativ xotira":"memory-stick","SSD va HDD":"hard-drive","Korpuslar":"pc-case","Quvvat bloklari":"plug",
+ "Sovitish":"fan","Kreslolar":"armchair","Kronshteynlar":"move-diagonal","Gilamchalar":"square-dashed",
+ "Mikrofonlar":"mic","Kolonkalar":"speaker","Veb-kameralar":"webcam","Tarmoq":"wifi",
+ "Kabel va adapter":"cable","Aksessuarlar":"boxes"
+};
+let selectedCategory="Barchasi",searchQuery="";
+const shopMobile = matchMedia('(max-width: 760px)');
+const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function openShopMenu(){
+ const menu=byId('shop-menu');
+ if(menu.open)return;
+ byId('support-popover').classList.add('hidden');
+ byId('menu-open').setAttribute('aria-expanded','true');
+ menu.showModal();
+ menu.scrollTop=0;
+}
+function closeCatalogMenu(){
+ const menu=byId('shop-menu');
+ if(menu.open)menu.close();
+ byId('menu-open').setAttribute('aria-expanded','false');
+}
+function initShopMenu(){
+ const menu=byId('shop-menu');
+ menu.addEventListener('close',()=>byId('menu-open').setAttribute('aria-expanded','false'));
+ menu.addEventListener('click',event=>{
+  if(event.target!==menu)return;
+  const box=menu.getBoundingClientRect();
+  if(event.clientX<box.left||event.clientY<box.top||event.clientY>box.bottom||event.clientX>box.right)closeCatalogMenu();
+ });
+ const strip=byId('catalog-strip');
+ strip.addEventListener('scroll',updateCategoryArrows,{passive:true});
+ window.addEventListener('resize',()=>{updateCategoryArrows();revealCategory(false)},{passive:true});
+ if('ResizeObserver' in window)new ResizeObserver(updateCategoryArrows).observe(strip);
+ if(document.fonts)document.fonts.ready.then(()=>{updateCategoryArrows();revealCategory(false)});
+ shopMobile.addEventListener('change',()=>{
+  setShopSearch(shopMobile.matches&&!!searchQuery);
+  updateCategoryArrows();
+ });
+}
+function updateCategoryArrows(){
+ const list=byId('catalog-strip');
+ byId('cats-back').disabled=list.scrollLeft<=2;
+ byId('cats-next').disabled=list.scrollLeft+list.clientWidth>=list.scrollWidth-2;
+}
+function scrollCategories(dir){
+ const list=byId('catalog-strip');
+ list.scrollBy({left:dir*list.clientWidth*.77,behavior:motionOK()?'smooth':'instant'});
+}
+function revealCategory(smooth=true){
+ const list=byId('catalog-strip'),active=list.querySelector('button[aria-pressed="true"]');
+ if(!active)return;
+ const parent=list.getBoundingClientRect(),btn=active.getBoundingClientRect();
+ let shift=0;
+ if(active===list.firstElementChild)shift=-list.scrollLeft;
+ else if(btn.left<parent.left+2)shift=btn.left-parent.left-10;
+ else if(btn.right>parent.right-2)shift=btn.right-parent.right+10;
+ if(Math.abs(shift)>1)list.scrollBy({left:shift,behavior:smooth&&motionOK()?'smooth':'instant'});
+}
+function renderCategories(){
+ const strip=byId('catalog-strip');
+ if(strip.childElementCount)return;
+ const chip=(text,icon,action,tag)=>'<button class="category-pill" type="button" data-choice="'+tag+'" aria-pressed="false" onclick="'+action+'"><i data-lucide="'+icon+'" aria-hidden="true"></i><span>'+esc(text)+'</span></button>';
+ strip.innerHTML=chip('Barchasi','layout-grid','chooseShopCategory(0)','0')+
+  chip('Yangilar','sparkles',"showCollection('new')",'new')+
+  categories.slice(1).map((c,i)=>chip(c,categoryIcons[c],'chooseShopCategory('+(i+1)+')',String(i+1))).join('')+
+  chip('Chegirmalar','badge-percent',"showCollection('sale')",'sale')+
+  chip('TOP reyting','trophy',"showCollection('rank')",'rank');
+ byId('category-tabs').innerHTML=categories.map((cat,i)=>
+  '<button type="button" data-choice="'+i+'" aria-pressed="false" onclick="chooseShopCategory('+i+')"><i data-lucide="'+categoryIcons[cat]+'" aria-hidden="true"></i><span>'+esc(cat)+'</span><i data-lucide="check" aria-hidden="true"></i></button>').join('');
+}
+function syncShopControls(){
+ const index=String(categories.indexOf(selectedCategory));
+ const choice=index==='0'&&mode!=='all'?mode:index;
+ const strip=byId('catalog-strip');
+ const changed=strip.dataset.current!==choice;
+ for(const button of strip.children)button.setAttribute('aria-pressed',String(button.dataset.choice===choice));
+ for(const button of byId('category-tabs').children)button.setAttribute('aria-pressed',String(button.dataset.choice===index));
+ strip.dataset.current=choice;
+ byId('menu-comparisons').textContent=compareIds.length||'';
+ byId('filter-open').classList.toggle('applied',!!(ceiling||byId('year').value||mode==='sale'||mode==='rank'||(index!=='0'&&mode==='new')||byId('sort-select').value!=='default'));
+ if(changed)requestAnimationFrame(()=>{revealCategory();updateCategoryArrows()});
+}
+function shopHome(){
+ closeCatalogMenu();hideShopSearch();showShopFilters(false);
+ resetFilters();setActiveDock('home');
+ window.scrollTo({top:0,behavior:motionOK()?'smooth':'instant'});
+}
+function toProducts(){
+ setActiveDock('catalog');
+ byId('catalog-section').scrollIntoView({block:'start',behavior:motionOK()?'smooth':'instant'});
+}
+function chooseShopCategory(i){
+ if(!categories[i])return;
+ showShopFilters(false);
+ filterByCategory(categories[i]);
+}
+function filterByCategory(cat){
+ if(!categories.includes(cat))return;
+ closeCatalogMenu();hideShopSearch();
+ clearShopState();
+ selectedCategory=cat;
+ if(cat===cpuCategory)byId('sort-select').value='price-asc';
+ renderProducts();
+ toProducts();
+}
+function showCollection(next){
+ closeCatalogMenu();hideShopSearch();showShopFilters(false);clearShopState();
+ modeChange(next);toProducts();
+}
+function clearShopState(){
+ byId('year').value='';pageNumber=0;ceiling=null;mode='all';selectedCategory='Barchasi';
+ searchQuery='';byId('search-input').value='';byId('mobile-search-input').value='';
+ byId('sort-select').value='default';
+}
+function resetFilters(e){
+ if(e)e.preventDefault();
+ clearShopState();renderProducts();
+}
+function showShopFilters(visible){
+ byId('shop-filters').hidden=!visible;
+ byId('filter-open').setAttribute('aria-expanded',String(visible));
+}
+function toggleShopFilters(){showShopFilters(byId('shop-filters').hidden)}
+function setShopSearch(visible){
+ byId('shop-search').hidden=!visible;
+ byId('search-open').setAttribute('aria-expanded',String(visible));
+}
+function hideShopSearch(clear=false){
+ setShopSearch(false);
+ if(clear){
+  if(searchQuery)handleSearchInput('');
+  setActiveDock('catalog');
+  byId('search-open').focus({preventScroll:true});
+ }
+}
+function toggleShopSearch(){
+ if(!byId('shop-search').hidden){hideShopSearch(true);return}
+ focusSearchInput();
+}
+function focusSearchInput(){
+ closeCatalogMenu();showShopFilters(false);
+ if(shopMobile.matches){
+  setShopSearch(true);setActiveDock('search');
+  byId('mobile-search-input').focus({preventScroll:true});
+  byId('catalog-section').scrollIntoView({block:'start',behavior:'instant'});
+ }else byId('search-input').focus({preventScroll:true});
+}
 
 const byId=id=>document.getElementById(id);
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
@@ -2000,24 +2360,51 @@ function renderProductVisual(p,large=false){
 }
 let promo=0, mode='all', compareIds=[];
 try{compareIds=JSON.parse(localStorage.getItem('adminpc_compare')||'[]').filter(findProduct).slice(0,3)}catch{}
-function slide(step){promo=(promo+step+2)%2;renderNewArrivals()}
+const spotlight=[
+ {id:216100,first:'Xiaomi',second:'Curved 34″',detail:'180 Hz · 1 ms · UWQHD'},
+ {id:211500,first:'ATK A9',second:'Plus White',detail:'PAW3395 · 26 000 DPI · 55 g'}
+];
+function slide(step){
+ promo=(promo+step+spotlight.length)%spotlight.length;
+ renderNewArrivals();
+}
 function renderNewArrivals(){
- const p=findProduct(promo?211500:216100);
- byId('scene').innerHTML=`
- <div class="copy"><span class="eyeline"><i data-lucide="zap"></i>Yangi mahsulot</span>
- <h1>${promo?'ATK A9 Plus<br>White':'Xiaomi 34″<br>Curved Gaming'}</h1>
- <p>${promo?'PAW3395 · 26 000 DPI · 55 g':'180 Hz · 1 ms · UWQHD'}</p>
- <div class="money">${priceLabel(p)} <small>${p.date}</small></div>
- <button class="cta" onclick="openProductModal(${p.id})">Batafsil <i data-lucide="arrow-right"></i></button></div>
- ${promo?`<button id="mouse" onclick="openProductModal(211500)"><img src="${MOUSE_A9}" alt="ATK A9 Plus White"></button>`:
- `<button id="monitor" onclick="openProductModal(216100)" aria-label="Xiaomi 34″"><svg viewBox="0 150 800 500"><defs><clipPath id="cut"><path d="M7 164Q400 182 792 166L793 512Q600 516 422 516L423 616L525 627L526 634L398 640L269 633L272 625L374 616L376 515L4 511Z"/></clipPath></defs><image href="${MONITOR_FRONT}" width="800" height="800" clip-path="url(#cut)"/><rect x="388" y="523" width="22" height="37" rx="10" fill="#ab1021"/></svg></button>`}
+ const info=spotlight[promo],p=findProduct(info.id);
+ if(!p){byId('new-arrivals-section').hidden=true;return}
+ const scene=byId('scene');
+ if(scene.dataset.promo===String(promo))return;
+ scene.dataset.promo=String(promo);
+ scene.innerHTML=`
+ <div class="copy">
+  <button class="eyeline" type="button" onclick="showCollection('new')"><span class="speed-mark" aria-hidden="true"></span><span>Yangilar</span></button>
+  <h1><span>${info.first}</span><span>${info.second}</span></h1>
+  <p>${info.detail}</p>
+  <button type="button" class="cta" onclick="chooseShopCategory(0)"><span>Katalogni ochish</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+ </div>
+ ${promo?`<button type="button" id="mouse" onclick="openProductModal(${p.id})" aria-label="${esc(p.name)}"><img src="${MOUSE_A9}" alt="" fetchpriority="high"></button>`:
+ `<button type="button" id="monitor" onclick="openProductModal(${p.id})" aria-label="${esc(p.name)}"><svg aria-hidden="true" viewBox="0 150 800 505"><defs><clipPath id="cut"><path d="M7 164Q400 182 792 166L793 512Q600 516 422 516L423 616L525 627L526 634L398 640L269 633L272 625L374 616L376 515L4 511Z"/></clipPath></defs><image href="${MONITOR_FRONT}" width="800" height="800" clip-path="url(#cut)"/><rect x="388" y="523" width="22" height="37" rx="10" fill="#ab1021"/></svg></button>`}
  `;
- byId('dots').innerHTML=[0,1].map(i=>`<button aria-label="Slayd ${i+1}" class="${i===promo?'chosen':''}" onclick="promo=${i};renderNewArrivals()"></button>`).join('');
+ const dots=byId('dots');
+ if(!dots.childElementCount)dots.innerHTML=spotlight.map((_,i)=>`<button type="button" aria-label="Slayd ${i+1}" onclick="promo=${i};renderNewArrivals()"></button>`).join('');
+ [...dots.children].forEach((dot,i)=>{
+  dot.classList.toggle('chosen',i===promo);
+  dot.setAttribute('aria-pressed',String(i===promo));
+  dot.setAttribute('aria-label',fxLang('Slayd ','Слайд ','Slide ')+(i+1));
+ });
  lucide.createIcons();
 }
-let touchX=0;
-byId('hero').ontouchstart=e=>touchX=e.touches[0].clientX;
-byId('hero').ontouchend=e=>{if(Math.abs(e.changedTouches[0].clientX-touchX)>50)slide(1)};
+let swipeStart;
+byId('hero').addEventListener('touchstart',event=>{
+ const t=event.touches[0];swipeStart=event.touches.length===1?[t.clientX,t.clientY]:null;
+},{passive:true});
+byId('hero').addEventListener('touchend',event=>{
+ if(!swipeStart)return;
+ const end=event.changedTouches[0],dx=end.clientX-swipeStart[0],dy=end.clientY-swipeStart[1];
+ swipeStart=null;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)slide(dx<0?1:-1);
+},{passive:true});
+byId('hero').addEventListener('touchcancel',()=>swipeStart=null);
+
 function score(p){
  const list=reviews.filter(r=>r.productId ? r.productId===p.id : r.product===p.name || (p.id===6 && r.product==='ASUS ROG Strix G16 Noutbuk'));
  return {count:list.length,avg:list.reduce((s,r)=>s+Number(r.rating),0)/(list.length||1)};
@@ -2145,9 +2532,9 @@ function applyBudget(e){
  e.preventDefault();
  if(byId('see-fit').disabled)return;
  const chosen=categories[Number(byId('pick-cat').value)],n=valueOfBudget();
- byId('picker').close();resetFilters();
+ byId('picker').close();clearShopState();
  selectedCategory=chosen;ceiling={amount:n,code:currency};
- byId('catalog-title').textContent=chosen==='Barchasi'?'Katalog':chosen;
+ hideShopSearch();showShopFilters(false);
  byId('sort-select').value='price-asc';
  renderCategories();renderProducts();byId('catalog-section').scrollIntoView({block:'start'})
 }
@@ -2219,17 +2606,14 @@ function renderProducts(){
  }
  if(sort.startsWith('price'))visible.sort((a,b)=>Number(!orderable(a))-Number(!orderable(b))||(sort==='price-asc'?1:-1)*(a.price-b.price));
  const january=januarySections.has(selectedCategory)&&!visible.length;
- byId('product-count-badge').textContent=january?'':visible.length+' ta';
+ byId('product-count-badge').textContent=january?'':String(visible.length);
  byId('empty-state').classList.toggle('hidden',january||!!visible.length);
  byId('january-stock').classList.toggle('hidden',!january);
  if(january)byId('january-stock').querySelector('h3').textContent=januaryMessage();
  byId('compare-count').textContent=compareIds.length||'';
  byId('wish-count').textContent=products.filter(p=>wishlist.includes(p.id)).length||'';
  [...byId('modes').children].forEach((b,i)=>{b.classList.toggle('active',mode===['all','sale','new','rank'][i]);b.setAttribute('aria-pressed',b.classList.contains('active'))});
- byId('quick-cats').innerHTML=categories.slice(1,7).map((c,i)=>{
- const photo=asset('images/'+[2159,2152,2036,2166,1994,1684][i]+'.webp');
- return `<button class="${selectedCategory===c?'active':''}" onclick="filterByCategory('${c}')">${photo?`<img src="${photo}" alt="">`:`<i data-lucide="${categoryIcons[c]}"></i>`}<span>${esc(c)}</span></button>`
- }).join('')+`<button class="find-fit" onclick="openPicker()"><i data-lucide="sparkles"></i><span>Budjetga mos tanlov</span><i data-lucide="arrow-up-right"></i></button>`;
+ renderCategories();syncShopControls();
  const key=JSON.stringify([mode,selectedCategory,q,ceiling,sort,year]);
  if(lastKey!==key){pageNumber=0;lastKey=key}
  const pages=Math.ceil(visible.length/pageLimit);
@@ -2238,7 +2622,8 @@ function renderProducts(){
  <select aria-label="Sahifa" onchange="turnPage(this.value)">${Array.from({length:pages},(_,i)=>`<option value="${i}" ${i===pageNumber?'selected':''}>${i+1} / ${pages}</option>`).join('')}</select>
  <button aria-label="Keyingi sahifa" onclick="turnPage(${pageNumber+1})" ${pageNumber===pages-1?'disabled':''}><i data-lucide="arrow-right"></i></button>`;
  renderStoreTop(pageNumber===0&&mode==='all'&&!q&&!year&&cap===null&&sort==='default'&&selectedCategory==='Barchasi');
- byId('products-grid').innerHTML=visible.slice(pageNumber*pageLimit,(pageNumber+1)*pageLimit).map(p=>{
+ const topItems=byId('bestsellers'),grid=byId('products-grid');
+ grid.innerHTML=visible.slice(pageNumber*pageLimit,(pageNumber+1)*pageLimit).map(p=>{
  const id=p.id,wish=wishlist.includes(id),cmp=compareIds.includes(id),qty=cart.find(i=>i.id===id)?.quantity;
  return `<article class="item" onclick="openProductModal(${id})">
  <div class="cardline">${p.discount?`<span class="stamp ${p.discount==='YANGI'?'fresh':p.discount==='TOP'?'pick':''}">${esc(p.discount)}</span>`:''}
@@ -2253,6 +2638,9 @@ function renderProducts(){
 <button aria-label="Ko‘paytirish" onclick="changeQuantity(${id},1)">+</button>
 </div>`:`<button title="Savatga" class="buy" onclick="event.stopPropagation();addToCart(${id})"><i data-lucide="shopping-cart"></i></button>`}</div>`}</article>`
  }).join('');
+ // The featured picks span one full row, after four cards on phones.
+ const position=matchMedia('(min-width:761px) and (max-width:960px)').matches?6:4;
+ grid.insertBefore(topItems,grid.children[position]||null);
  lucide.createIcons();
 }
 function toggleCompare(id){
@@ -2270,8 +2658,12 @@ function openCompare(){
  if(!byId('compare').open)byId('compare').showModal()
 }
 document.addEventListener('keydown',e=>{
- if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.target.matches('input,textarea,select')&&!document.querySelector('dialog[open], [id$="-modal"].flex')){e.preventDefault();byId('search-input').focus()}
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.target.matches('input,textarea,select')&&!document.querySelector('dialog[open], [id$="-modal"].flex')){e.preventDefault();focusSearchInput()}
  if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
+ if(!document.querySelector('[id$="-modal"].flex')&&byId('cart-overlay').classList.contains('hidden')){
+  if(!byId('shop-filters').hidden){showShopFilters(false);byId('filter-open').focus();return}
+  if(!byId('shop-search').hidden){hideShopSearch(true);return}
+ }
  closeCatalogMenu();byId('support-popover').classList.add('hidden');
  for(const fn of [closeWishlist,closeProductModal,closeProfileModal,closeSuccessModal,closeAddProductModal])fn();
  if(!byId('cart-overlay').classList.contains('hidden'))toggleCart()
@@ -2844,30 +3236,23 @@ function openAddProductModal() {
         }
 
         // Qidiruv tinglovchilari
-        function clearSearch() {
-            handleSearchInput("");
-        }
-
         function handleSearchInput(val) {
-            if(!searchQuery&&val){byId('year').value='';
-ceiling=null;
- mode='all';selectedCategory="Barchasi";byId('sort-select').value='default';byId('catalog-title').textContent="Barcha mahsulotlar";renderCategories()
-}
-searchQuery = val;
-if(val)byId('catalog-section').scrollIntoView({block:'start'});
-            document.getElementById('search-input').value = val;
-            document.getElementById('mobile-search-input').value = val;
-            const clearBtn = document.getElementById('clear-search-btn');
-            if (val.length > 0) {
-                clearBtn.classList.remove('hidden');
-            } else {
-                clearBtn.classList.add('hidden');
-            }
+            if(!searchQuery&&val)clearShopState();
+            searchQuery=val;
+            byId('search-input').value=val;
+            byId('mobile-search-input').value=val;
             renderProducts();
+            if(val&&!shopMobile.matches)byId('catalog-section').scrollIntoView({block:'start',behavior:'instant'});
         }
-
-        document.getElementById('search-input').addEventListener('input', (e) => handleSearchInput(e.target.value));
-        document.getElementById('mobile-search-input').addEventListener('input', (e) => handleSearchInput(e.target.value));
+        for(const id of ['search-input','mobile-search-input']){
+            byId(id).addEventListener('input',event=>handleSearchInput(event.target.value));
+            byId(id).addEventListener('keydown',event=>{
+                if(event.key==='Enter'){
+                    event.preventDefault();
+                    event.target.blur();toProducts();
+                }
+            });
+        }
 
         // Pastki suzuvchi navigatsiya paneli (Bottom Dock) funksiyalari
         function setActiveDock(tab) {
@@ -2880,19 +3265,6 @@ if(val)byId('catalog-section').scrollIntoView({block:'start'});
                 activeBtn.classList.remove('text-slate-500');
                 activeBtn.classList.add('bg-red-50', 'text-red-600');
             }
-        }
-
-        function focusSearchInput() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(() => {
-                const mobileInput = document.getElementById('mobile-search-input');
-                const desktopInput = document.getElementById('search-input');
-                if (window.innerWidth < 768 && mobileInput) {
-                    mobileInput.focus();
-                } else if (desktopInput) {
-                    desktopInput.focus();
-                }
-            }, 250);
         }
 
         // Yordam kerakmi? vidjeti funksiyalari
@@ -3032,6 +3404,7 @@ renderRanks();renderProducts();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            initShopMenu();
             renderCategories();
             renderNewArrivals();
             renderProducts();
@@ -3181,7 +3554,89 @@ Object.assign(DICT,{
   "Order"
  ]
 });
-const PATTERNS = [
+Object.assign(DICT,{
+ "Yangi mahsulotlar": [
+  "Новинки",
+  "New arrivals"
+ ],
+ "Katalogni ochish": [
+  "Открыть каталог",
+  "Open catalog"
+ ],
+ "Mahsulotlar": [
+  "Товары",
+  "Products"
+ ],
+ "Menyu": [
+  "Меню",
+  "Menu"
+ ],
+ "Qo'ng'iroq qilish": [
+  "Позвонить",
+  "Call the store"
+ ],
+ "Filtrlar": [
+  "Фильтры",
+  "Filters"
+ ],
+ "Tozalash": [
+  "Сбросить",
+  "Clear"
+ ],
+ "Bo'limlar": [
+  "Категории",
+  "Categories"
+ ],
+ "Oldingi bo'limlar": [
+  "Предыдущие категории",
+  "Previous categories"
+ ],
+ "Keyingi bo'limlar": [
+  "Следующие категории",
+  "Next categories"
+ ],
+ "Buyurtmalarim": [
+  "Мои заказы",
+  "My orders"
+ ],
+ "Oldingi yangilik": [
+  "Предыдущая новинка",
+  "Previous new arrival"
+ ],
+ "Keyingi yangilik": [
+  "Следующая новинка",
+  "Next new arrival"
+ ],
+ "Abu Sahiy R blok, 21-do'kon": [
+  "Абу Сахий, блок R, магазин 21",
+  "Abu Sahiy, Block R, shop 21"
+ ],
+ "Qor": [
+  "Снег",
+  "Snow"
+ ],
+ "Qor yog'ishi": [
+  "Снегопад",
+  "Snowfall"
+ ],
+ "Qidirish": [
+  "Поиск",
+  "Search"
+ ],
+ "Yangilar": [
+  "Новинки",
+  "New arrivals"
+ ],
+ "Slayd 1": [
+  "Слайд 1",
+  "Slide 1"
+ ],
+ "Slayd 2": [
+  "Слайд 2",
+  "Slide 2"
+ ]
+});
+  const PATTERNS = [
     [/^(\d+) ta$/, '$1 шт.', '$1 items'],
     [/^Xarid: (.*)$/, m=>'Покупка: '+tr(m[1],'ru'), m=>'Bought: '+tr(m[1],'en')],
     [/^(\d+)-rasm$/, 'Фото $1', 'Image $1'],
